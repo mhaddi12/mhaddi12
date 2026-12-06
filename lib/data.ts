@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: 'Muhammad Haddi',
-  title: 'Muhammad Haddi | Founder & CEO of HaddiDev',
+  title: 'Muhammad Haddi | Flutter Developer · HaddiDev',
   description:
     'Muhammad Haddi builds Flutter mobile apps and Node.js APIs through HaddiDev. Explore projects, technical skills, and software development services.',
   url: 'https://haddidev.xyz',
-  updated: '2026-10-12',
+  updated: '2026-12-06',
   privacyUpdated: '2026-06-26',
   image: '/profile.png',
   imageAlt: 'Portrait of Muhammad Haddi, Software Engineer',
@@ -177,10 +177,10 @@ export const experience = [
     current: false,
     company: 'Omnisoft · Lahore',
     bullets: [
-      'Writing Flutter apps end-to-end — architecture, UI, state, the whole thing.',
-      'Wired up RevenueCat subscriptions with free, Standard and Premium tiers, including paywall logic and access control.',
-      'Built PDF invoice generation and ZIP export so users can download everything straight from the app.',
-      'Set up a Node.js + MongoDB email platform on AWS SES — handles bulk sends, custom domains and delivery tracking.',
+      'Implemented RevenueCat subscription tiers, paywalls, and feature access controls.',
+      'Built PDF invoice generation and bulk ZIP export.',
+      'Built a Node.js and MongoDB email platform with AWS SES, custom domains, and delivery tracking.',
+      'Build Flutter features across application architecture, UI, and state management.',
     ],
   },
   {
@@ -190,10 +190,10 @@ export const experience = [
     current: false,
     company: 'Optima Geeks · Lahore',
     bullets: [
-      'Built a CRM app for Android and iOS — forms, client records, task workflows.',
-      'Used Riverpod throughout and kept the state clean across some pretty involved screens.',
-      'Added push notifications, in-app chat and document upload — things the client actually asked for.',
-      'Handled the Play Store and App Store releases myself, including update submissions.',
+      'Built an iOS and Android CRM using Flutter and Riverpod for client records, forms, and task workflows.',
+      'Added push notifications, in-app chat, and document uploads.',
+      'Managed App Store and Google Play releases and update submissions.',
+      'Managed state across complex CRM screens with Riverpod.',
     ],
   },
   {
@@ -203,9 +203,9 @@ export const experience = [
     current: false,
     company: 'Digixvally LLC · Lahore',
     bullets: [
-      'Got Agora working for video calls, voice calls and live streams — trickier than it looks.',
-      'Built the Maps side of the app: live routes, custom markers, real-time location.',
-      'Connected the app to the backend APIs and put work into making the UI feel fast.',
+      'Integrated Agora for video calls, voice calls, and live streaming.',
+      'Implemented Google Maps with live routes, custom markers, and real-time location.',
+      'Integrated backend APIs and improved UI responsiveness.',
     ],
   },
   {
@@ -215,9 +215,9 @@ export const experience = [
     current: false,
     company: 'BitLogicx · Lahore',
     bullets: [
-      'Built a social app with feeds, follows and real-time chat using Flutter and Firebase.',
-      'Wrote the auth flow, profile management, photo uploads and content sharing.',
-      'Added real-time features and cleaned up a codebase that had gotten a bit messy.',
+      'Built social feeds, follows, and real-time chat using Flutter and Firebase.',
+      'Implemented authentication, user profiles, photo uploads, and content sharing.',
+      'Refactored existing Flutter code while adding real-time product features.',
     ],
   },
   {
@@ -227,9 +227,9 @@ export const experience = [
     current: false,
     company: 'XIIst · Lahore',
     bullets: [
-      'Picked up tickets, built screens and kept things from breaking.',
-      'Hooked up REST APIs and helped when the team upgraded the Flutter SDK.',
-      'Mostly learning — partly contributing — alongside the senior devs.',
+      'Built Flutter screens and resolved defects alongside senior developers.',
+      'Integrated REST APIs and contributed to a Flutter SDK upgrade.',
+      'Collaborated with senior developers on feature delivery and maintenance.',
     ],
   },
 ];

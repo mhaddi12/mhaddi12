@@ -41,14 +41,14 @@ export default function Header() {
           id="navLinks"
           aria-label="Main navigation"
         >
-          <Link href="/#film-about" onClick={closeMenu}>
+          <Link href="/#about" onClick={closeMenu}>
             About
           </Link>
           <Link href="/#projects" onClick={closeMenu}>
             Projects
           </Link>
-          <Link href="/#services" onClick={closeMenu}>
-            Services
+          <Link href="/#skills" onClick={closeMenu}>
+            Skills
           </Link>
           <Link href="/#experience" onClick={closeMenu}>
             Experience
@@ -56,7 +56,7 @@ export default function Header() {
           <Link href="/blog" onClick={closeMenu}>
             Blog
           </Link>
-          <Link href="/#film-contact" className="nav-cta" onClick={closeMenu}>
+          <Link href="/#contact" className="nav-cta" onClick={closeMenu}>
             Get in touch
           </Link>
         </nav>
