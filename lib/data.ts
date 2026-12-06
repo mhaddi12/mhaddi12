@@ -171,6 +171,17 @@ export const experience = [
     ],
   },
   {
+    version: 'DD Teck project work',
+    date: 'Current project work',
+    title: 'Software development',
+    current: false,
+    company: 'DD Teck Ltd',
+    bullets: [
+      'Develop the DD Teck seller portal and support its Shopify catalogue workflows.',
+      'Work on SKU-based product imports and validate product data in staging.',
+    ],
+  },
+  {
     version: 'v6.0',
     date: 'Nov 2025 – Present',
     title: 'Flutter Developer',
@@ -201,7 +212,7 @@ export const experience = [
     date: 'Jun 2025 – Aug 2025',
     title: 'Flutter Developer',
     current: false,
-    company: 'Digixvally LLC · Lahore',
+    company: 'Digixvalley LLC · Lahore',
     bullets: [
       'Integrated Agora for video calls, voice calls, and live streaming.',
       'Implemented Google Maps with live routes, custom markers, and real-time location.',

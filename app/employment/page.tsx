@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PortfolioFrame from "@/components/PortfolioFrame";
+import { EmployerLogo } from "@/components/PortfolioListings";
 import { employers } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
@@ -20,7 +21,10 @@ export default function EmploymentPage() {
         <ol className="pf-employment-list">
           {employers.map((role) => (
             <li id={role.slug} key={role.slug}>
-              <p className="pf-tile-meta">{role.date}</p>
+              <div className="pf-employer-heading">
+                <EmployerLogo role={role} />
+                <p className="pf-tile-meta">{role.date}</p>
+              </div>
               <div>
                 <h2>{role.name}</h2>
                 <p className="pf-role-title">{role.title}</p>
