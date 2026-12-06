@@ -1,6 +1,5 @@
-import Header from "@/components/layout/Header";
-import PortfolioExperience from "@/components/PortfolioExperience";
-import RevealProvider from "@/components/providers/RevealProvider";
+import PortfolioHome from "@/components/PortfolioHome";
+import { professionalTitle } from "@/lib/resume";
 import { siteConfig, skills } from "@/lib/data";
 import { jsonLdScript, personId, websiteId } from "@/lib/seo";
 
@@ -12,7 +11,7 @@ export default function Home() {
         "@type": "Person",
         "@id": personId,
         name: siteConfig.name,
-        jobTitle: "Software Engineer",
+        jobTitle: professionalTitle,
         url: siteConfig.url,
         email: siteConfig.email,
         telephone: siteConfig.phone,
@@ -37,15 +36,12 @@ export default function Home() {
   };
 
   return (
-    <RevealProvider>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
-      <Header />
-      <main>
-        <PortfolioExperience />
-      </main>
-    </RevealProvider>
+      <PortfolioHome />
+    </>
   );
 }
