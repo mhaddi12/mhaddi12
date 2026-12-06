@@ -1,4 +1,4 @@
-const { test, expect, devices } = require("@playwright/test");
+const { test, expect } = require("@playwright/test");
 
 for (const [name, viewport, isMobile] of [
   ["small-phone", { width: 320, height: 700 }, true],
@@ -12,7 +12,10 @@ for (const [name, viewport, isMobile] of [
     test("homepage has no horizontal overflow and core interactions work", async ({ page }) => {
       await page.goto("/", { waitUntil: "domcontentloaded" });
       await expect(page.locator(".px-hero h1")).toBeVisible();
-      await expect(page.locator(".px-orbit-3d")).toHaveCount(1);
+      await expect(page.locator(".px-portrait img")).toBeVisible();
+      await expect(page.getByRole("link", { name: "Intro", exact: true })).toHaveAttribute("aria-current", "location");
+      await page.getByRole("link", { name: "Explore my work" }).click();
+      await expect(page.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "location");
       await expect(page.getByRole("button", { name: "Backend", exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Backend", exact: true }).click();
       await expect(page.getByRole("button", { name: "Backend", exact: true })).toHaveAttribute("aria-pressed", "true");
