@@ -39,7 +39,7 @@ export default function Header() {
           id="navLinks"
           aria-label="Main navigation"
         >
-          <Link href="/#about" onClick={closeMenu}>
+          <Link href="/#film-about" onClick={closeMenu}>
             About
           </Link>
           <Link href="/#projects" onClick={closeMenu}>
