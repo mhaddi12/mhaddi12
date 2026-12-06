@@ -172,8 +172,8 @@ export const experience = [
   },
   {
     version: 'DD Teck project work',
-    date: 'Current project work',
-    title: 'Software development',
+    date: 'Present',
+    title: 'Software Engineer',
     current: false,
     company: 'DD Teck Ltd',
     bullets: [
