@@ -13,13 +13,30 @@ for (const [name, viewport, isMobile] of [
       await page.goto("/", { waitUntil: "domcontentloaded" });
       await page.getByRole("button", { name: "Decline", exact: true }).click();
       await expect(page.locator(".px-hero h1")).toBeVisible();
-      await expect(page.locator(".px-film-portrait img")).toBeVisible();
+      await expect(page.locator(".px-film-image[data-shot=portrait] img")).toBeVisible();
       await expect(page.getByRole("link", { name: "Intro", exact: true })).toHaveAttribute("aria-current", "location");
+      await page.evaluate(() => {
+        const work = document.querySelector("#film-work").getBoundingClientRect();
+        const stage = document.querySelector(".px-film-stage");
+        window.scrollTo({ top: scrollY + work.top - stage.clientHeight * .46, behavior: "instant" });
+      });
+      await expect.poll(async () => {
+        const opacity = await page.locator(".px-film-image[data-shot=desk]").evaluate((layer) => Number(getComputedStyle(layer).opacity));
+        return opacity > .05 && opacity < .95;
+      }).toBe(true);
       await page.getByRole("link", { name: "Work", exact: true }).click();
       await expect(page.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "location");
       await expect(page.locator(".px-film")).toHaveAttribute("data-scene", "film-work");
-      await expect(page.locator(".px-film-desk")).toHaveCSS("opacity", "1");
-      await page.getByRole("link", { name: "Browse all 6 projects" }).click();
+      await expect(page.locator(".px-film-image[data-shot=desk]")).toHaveCSS("opacity", "1");
+      const chapters = page.getByRole("navigation", { name: "Portfolio chapters" });
+      await chapters.getByRole("link", { name: "Experience", exact: true }).click();
+      await expect(page.locator(".px-film")).toHaveAttribute("data-scene", "film-experience");
+      await chapters.getByRole("link", { name: "Contact", exact: true }).click();
+      await expect(page.locator(".px-film")).toHaveAttribute("data-scene", "film-contact");
+      await expect(page.locator("#film-contact a[href^='mailto:']")).toBeVisible();
+      await page.locator(".px-film-next").click();
+      await page.getByRole("button", { name: "Next project", exact: true }).click();
+      await expect.poll(() => page.locator(".px-projects").evaluate((rail) => rail.scrollLeft)).toBeGreaterThan(0);
       await expect(page.getByRole("button", { name: "Backend", exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Backend", exact: true }).click();
       await expect(page.getByRole("button", { name: "Backend", exact: true })).toHaveAttribute("aria-pressed", "true");

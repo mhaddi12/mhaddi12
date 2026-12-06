@@ -48,10 +48,13 @@ export default function Header() {
           <Link href="/#services" onClick={closeMenu}>
             Services
           </Link>
+          <Link href="/#experience" onClick={closeMenu}>
+            Experience
+          </Link>
           <Link href="/blog" onClick={closeMenu}>
             Blog
           </Link>
-          <Link href="/#contact" className="nav-cta" onClick={closeMenu}>
+          <Link href="/#film-contact" className="nav-cta" onClick={closeMenu}>
             Get in touch
           </Link>
         </nav>
