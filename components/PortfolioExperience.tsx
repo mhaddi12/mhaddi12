@@ -2,132 +2,63 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type PointerEvent,
-} from "react";
-import { experience, projects, siteConfig } from "@/lib/data";
+import { useEffect, useRef, useState } from "react";
+import { experience, heroStats, projects, siteConfig } from "@/lib/data";
 import "./portfolio-experience.css";
-import InteractiveOrbit3D from "./InteractiveOrbit3D";
 
 type Project = (typeof projects)[number];
-type MotionStyle = CSSProperties & {
-  "--rx"?: string;
-  "--ry"?: string;
-  "--mx"?: string;
-  "--my"?: string;
-};
 
-function tilt(event: PointerEvent<HTMLElement>) {
-  if (
-    event.pointerType !== "mouse" ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-    return;
-  const r = event.currentTarget.getBoundingClientRect();
-  const x = (event.clientX - r.left) / r.width,
-    y = (event.clientY - r.top) / r.height;
-  event.currentTarget.style.setProperty("--rx", `${(y - 0.5) * -12}deg`);
-  event.currentTarget.style.setProperty("--ry", `${(x - 0.5) * 16}deg`);
-  event.currentTarget.style.setProperty("--mx", `${x * 100}%`);
-  event.currentTarget.style.setProperty("--my", `${y * 100}%`);
-}
-function resetTilt(event: PointerEvent<HTMLElement>) {
-  event.currentTarget.style.setProperty("--rx", "0deg");
-  event.currentTarget.style.setProperty("--ry", "0deg");
-}
+const chapters = [
+  { id: "top", label: "Intro" },
+  { id: "projects", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "learning", label: "Learning" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function PortfolioExperience() {
   const [paused, setPaused] = useState(false);
-  const [screen, setScreen] = useState<"mobile" | "ai">("mobile");
+  const [chapter, setChapter] = useState("top");
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
-  const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (selected) dialog.current?.showModal();
   }, [selected]);
   useEffect(() => {
-    const elements = root.current?.querySelectorAll(".px-reveal");
-    if (!elements) return;
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            observer.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.08 },
-    );
-    elements.forEach((e) => observer.observe(e));
-    root.current?.classList.add("px-enhanced");
-    return () => observer.disconnect();
-  }, []);
-  // Shared pointer-driven depth for interactive cards; touch remains scroll-first.
-  useEffect(() => {
-    const container = root.current;
-    if (!container) return;
-    const selector = ".px-service, .px-job summary, .px-photo-frame, .px-terminal";
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    let active: HTMLElement | null = null;
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    const reset = (element: HTMLElement | null) => {
-      if (!element) return;
-      element.style.removeProperty("--card-rx");
-      element.style.removeProperty("--card-ry");
-      element.style.removeProperty("--card-mx");
-      element.style.removeProperty("--card-my");
-    };
-    const move = (event: globalThis.PointerEvent) => {
-      if (!finePointer.matches || motion.matches || paused) {
-        reset(active);
-        active = null;
+    const sections = chapters.map(({ id }) => document.getElementById(id)).reverse();
+    let frame: number | null = null;
+
+    function update() {
+      frame = null;
+      const { scrollHeight, clientHeight, scrollTop } = document.documentElement;
+      if (scrollTop > 0 && scrollHeight - clientHeight - scrollTop <= 2) {
+        setChapter("contact");
         return;
       }
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const element = target.closest<HTMLElement>(selector);
-      if (element !== active) {
-        reset(active);
-        active = element;
-      }
-      if (!element) return;
-      const bounds = element.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-      x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-      y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        if (!active) return;
-        active.style.setProperty("--card-rx", `${((0.5 - y) * 7).toFixed(2)}deg`);
-        active.style.setProperty("--card-ry", `${((x - 0.5) * 9).toFixed(2)}deg`);
-        active.style.setProperty("--card-mx", `${(x * 100).toFixed(1)}%`);
-        active.style.setProperty("--card-my", `${(y * 100).toFixed(1)}%`);
-      });
-    };
-    const leave = () => {
-      reset(active);
-      active = null;
-    };
-    container.addEventListener("pointermove", move, { passive: true });
-    container.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      container.removeEventListener("pointermove", move);
-      container.removeEventListener("pointerleave", leave);
-      reset(active);
-    };
-  }, [paused]);
+      const chapterLine = window.innerHeight * 0.4;
+      const current = sections.find((section) =>
+        section && section.getBoundingClientRect().top <= chapterLine,
+      );
+      setChapter(current?.id ?? "top");
+    }
 
+    function scheduleUpdate() {
+      if (frame === null) frame = requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
+  }, []);
   const filtered = projects.filter(
     (p) =>
       filter === "All" ||
@@ -140,237 +71,75 @@ export default function PortfolioExperience() {
     setSelected(p);
   };
   return (
-    <div className={`px-experience${paused ? " px-paused" : ""}`} ref={root}>
+    <div className={`px-experience${paused ? " px-paused" : ""}`}>
       <a className="px-skip" href="#projects">
         Skip to projects
       </a>
-      <section className="px-hero" id="top">
-        <div className="px-hero-grid px-wrap">
+      <section className="px-hero" id="top" aria-labelledby="portfolio-title">
+        <div className="px-wrap px-hero-grid">
           <div className="px-hero-copy">
-            <div className="px-availability">
-              <span /> Available for your next big idea
-            </div>
-            <p className="px-kicker">MUHAMMAD HADDI / FOUNDER & CEO OF HADDIDEV</p>
-            <h1>
-              I build apps.
-              <br />
-              <span>You feel</span>
-              <br />
-              <span className="px-gradient">the difference.</span>
-            </h1>
+            <p className="px-kicker">Founder & CEO of HaddiDev · Lahore, Pakistan</p>
+            <h1 id="portfolio-title">Muhammad<br /><span>Haddi.</span></h1>
             <p className="px-intro">
-              I’m the founder and CEO of HaddiDev, an independent software development brand. I build thoughtful Flutter apps, Node.js backends, and practical digital products.
+              I build Flutter apps for iOS and Android and Node.js APIs through
+              HaddiDev, my independent software development brand.
             </p>
             <div className="px-actions">
-              <a className="px-button" href="#projects">
-                Explore my work <span>↗</span>
-              </a>
-              <a
-                className="px-secondary"
-                href={siteConfig.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub <span>↗</span>
-              </a>
-            </div>
-            <div className="px-hero-proof">
-              <div className="px-avatar">
-                <Image
-                  src={siteConfig.image}
-                  alt="Muhammad Haddi"
-                  width={44}
-                  height={44}
-                />
-              </div>
-              <p>
-                Founder & CEO, HaddiDev · 10+ apps shipped.
-                <br />
-                <span>Lahore, Pakistan · Working everywhere.</span>
-              </p>
+              <a className="px-button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+              <a className="px-secondary" href="#contact">Get in touch</a>
             </div>
           </div>
-          <div className="px-scene-wrap">
-            <div
-              className="px-scene"
-              onPointerMove={tilt}
-              onPointerLeave={resetTilt}
-              style={{ "--rx": "0deg", "--ry": "0deg" } as MotionStyle}
-            >
-              <InteractiveOrbit3D paused={paused} />
-              <div className="px-scene-light" />
-              <div className="px-ring px-ring-one" />
-              <div className="px-ring px-ring-two" />
-              <div className="px-float px-float-code">
-                <span className="px-symbol">⌘</span>
-                <div>
-                  Built with Flutter<small>One codebase. Every screen.</small>
-                </div>
-                <i />
-              </div>
-              <div className="px-phone-float">
-                <div className="px-phone">
-                  <div className="px-phone-side" />
-                  <div className="px-phone-screen">
-                    <div className="px-island" />
-                    <div className="px-phone-status">
-                      <span>9:41</span>
-                      <span>▮▮▮ ▰</span>
-                    </div>
-                    <div className="px-phone-content" key={screen}>
-                      <div className="px-phone-top">
-                        <span className="px-app-icon">
-                          {screen === "mobile" ? "◈" : "✳"}
-                        </span>
-                        <span>
-                          {screen === "mobile"
-                            ? "Your workspace"
-                            : "Your AI copilot"}
-                          <small>INTERFACE EXPLORATION</small>
-                        </span>
-                        <b>···</b>
-                      </div>
-                      <p className="px-phone-greeting">
-                        {screen === "mobile"
-                          ? "Less friction."
-                          : "A little smarter."}
-                        <br />
-                        <strong>
-                          {screen === "mobile"
-                            ? "More possibility."
-                            : "A lot more possible."}
-                        </strong>
-                      </p>
-                      {screen === "mobile" ? (
-                        <>
-                          <div className="px-app-card">
-                            <span>Everything, connected.</span>
-                            <div className="px-app-orb">◈</div>
-                            <small>DESIGNED TO JUST FLOW</small>
-                          </div>
-                          <div className="px-app-tiles">
-                            <div>
-                              <span>↗</span>
-                              <strong>Projects</strong>
-                              <small>Ideas in motion</small>
-                            </div>
-                            <div>
-                              <span>⌁</span>
-                              <strong>Activity</strong>
-                              <small>Stay in the loop</small>
-                            </div>
-                          </div>
-                          <div className="px-phone-row">
-                            <i /> A smoother everyday <span>↗</span>
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          <div className="px-chat-message">
-                            What could we build next?
-                          </div>
-                          <div className="px-ai-response">
-                            <span>✳</span>
-                            <p>
-                              Something useful.
-                              <br />
-                              Something thoughtful.
-                              <br />
-                              Something that feels like magic.
-                            </p>
-                            <div className="px-typing">
-                              <i />
-                              <i />
-                              <i />
-                            </div>
-                          </div>
-                          <div className="px-chat-input">
-                            Your next idea… <span>↑</span>
-                          </div>
-                        </>
-                      )}
-                      <div className="px-phone-nav">
-                        <span>⌂</span>
-                        <span>▦</span>
-                        <span>◉</span>
-                        <span>☰</span>
-                      </div>
-                    </div>
-                    <div className="px-home-indicator" />
-                  </div>
-                </div>
-              </div>
-              <div className="px-float px-float-ship">
-                <span className="px-check">✓</span>
-                <div>
-                  From idea to release<small>Thoughtfully engineered.</small>
-                </div>
-              </div>
-              <div className="px-float px-float-ai">
-                <span>✳</span> Exploring AI
-              </div>
+          <figure className="px-portrait">
+            <div className="px-portrait-media">
+              <Image
+                src={siteConfig.image}
+                alt={siteConfig.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 700px) 86vw, (max-width: 1410px) 43vw, 560px"
+              />
             </div>
-            <div className="px-scene-controls">
-              <div role="group" aria-label="Choose interface concept">
-                <button
-                  className={screen === "mobile" ? "active" : ""}
-                  aria-pressed={screen === "mobile"}
-                  onClick={() => setScreen("mobile")}
-                >
-                  Mobile
-                </button>
-                <button
-                  className={screen === "ai" ? "active" : ""}
-                  aria-pressed={screen === "ai"}
-                  onClick={() => setScreen("ai")}
-                >
-                  AI concept
-                </button>
-              </div>
-              <button
-                className="px-motion"
-                aria-pressed={paused}
-                onClick={() => setPaused(!paused)}
-                aria-label={paused ? "Play animations" : "Pause animations"}
-              >
-                {paused ? "▷" : "Ⅱ"}
-              </button>
-            </div>
-            <p className="px-scene-caption">
-              INTERACTIVE CONCEPT · MOVE YOUR POINTER TO EXPLORE
-            </p>
-          </div>
-        </div>
-        <div className="px-hero-bottom px-wrap">
-          <span>ENGINEERED WITH CARE. BUILT FOR PEOPLE.</span>
-          <a href="#projects">
-            SCROLL TO DISCOVER <span>↓</span>
-          </a>
-          <span>01 / 05</span>
+            <figcaption className="px-portrait-caption">
+              <span className="px-availability"><span /> Open to freelance and full-time work</span>
+            </figcaption>
+          </figure>
+          <dl className="px-hero-facts" aria-label="Career highlights">
+            {heroStats.map(({ n, l }) => (
+              <div key={l}><dt>{l === "Years" ? "Years building" : l}</dt><dd>{n}</dd></div>
+            ))}
+          </dl>
         </div>
       </section>
-      <div className="px-stack-strip">
-        <div className="px-wrap">
-          <span>THE TOOLS BEHIND THE CRAFT</span>
-          <p>
-            Flutter <b>✳</b> Dart <b>✳</b> Riverpod <b>✳</b> Node.js <b>✳</b>{" "}
-            PostgreSQL <b>✳</b> Firebase
-          </p>
+      <nav className="px-chapters" aria-label="Portfolio chapters">
+        <div className="px-wrap px-chapters-inner">
+          <div className="px-chapter-links">
+            {chapters.map(({ id, label }) => (
+              <a key={id} href={`#${id}`} aria-current={chapter === id ? "location" : undefined}>
+                {label}
+              </a>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="px-motion"
+            onClick={() => setPaused(!paused)}
+            aria-pressed={paused}
+          >
+            <span className="px-motion-icon" aria-hidden="true" />
+            <span>Pause motion</span>
+          </button>
         </div>
-      </div>
+      </nav>
       <section className="px-section px-wrap" id="projects">
-        <div className="px-section-head px-reveal">
+        <div className="px-section-head">
           <div>
             <span className="px-kicker">01 / SELECTED WORK</span>
             <h2>
-              Ideas made real.
-              <br />
-              <span>Details made better.</span>
+              Selected projects
             </h2>
           </div>
           <p>
-            Mobile apps. Connected systems.
-            <br />A few things I’ve brought to life.
+            Case studies from my Flutter and backend work.
           </p>
         </div>
         <div className="px-filters" role="group" aria-label="Filter projects">
@@ -382,17 +151,16 @@ export default function PortfolioExperience() {
               onClick={() => setFilter(f)}
             >
               {f}
-              {f === "All" && <small>06</small>}
+              {f === "All" && <small>{projects.length}</small>}
             </button>
           ))}
         </div>
+        <p className="px-sr-only" role="status">{filtered.length} projects</p>
         <div className="px-projects">
           {filtered.map((p) => (
             <article
               className={`px-project px-project-${p.num}`}
               key={p.num}
-              onPointerMove={tilt}
-              onPointerLeave={resetTilt}
             >
               <button
                 className="px-project-open"
@@ -400,15 +168,12 @@ export default function PortfolioExperience() {
                 aria-label={`View ${p.name} case study`}
               >
                 <div className="px-project-art">
-                  <div className="px-project-glow" />
-                  <span className="px-project-number">{p.num} / PROJECT</span>
-                  <Image
+                      <Image
                     src={p.image}
                     alt={`${p.name} interface illustration`}
                     width={800}
                     height={500}
                   />
-                  <span className="px-project-view">Explore case study ↗</span>
                 </div>
                 <div className="px-project-info">
                   <div>
@@ -424,7 +189,7 @@ export default function PortfolioExperience() {
       </section>
       <section className="px-about-section" id="about">
         <div className="px-wrap px-about-grid">
-          <div className="px-about-visual px-reveal">
+          <div className="px-about-visual">
             <div className="px-photo-halo" />
             <div className="px-photo-frame">
               <Image
@@ -447,12 +212,10 @@ export default function PortfolioExperience() {
               ✳
             </span>
           </div>
-          <div className="px-about-copy px-reveal">
+          <div className="px-about-copy">
             <span className="px-kicker">02 / A LITTLE ABOUT ME</span>
             <h2>
-              Serious about craft.
-              <br />
-              <span>Curious about everything.</span>
+              About me
             </h2>
             <p>
               I’m Haddi, a software engineer who cares as much about how an app
@@ -474,10 +237,6 @@ export default function PortfolioExperience() {
                 <strong>10+</strong>
                 <span>APPS SHIPPED</span>
               </div>
-              <div>
-                <strong>∞</strong>
-                <span>THINGS TO LEARN</span>
-              </div>
             </div>
             <a
               className="px-secondary"
@@ -491,13 +250,11 @@ export default function PortfolioExperience() {
         </div>
       </section>
       <section className="px-section px-wrap" id="services">
-        <div className="px-section-head px-reveal">
+        <div className="px-section-head">
           <div>
             <span className="px-kicker">03 / WHAT I BRING</span>
             <h2>
-              From the interface.
-              <br />
-              <span>To the infrastructure.</span>
+              How I can help
             </h2>
           </div>
           <a className="px-secondary" href="#contact">
@@ -528,7 +285,7 @@ export default function PortfolioExperience() {
               tags: "MVPs · REST APIs · AI integrations",
             },
           ].map((s) => (
-            <article className="px-service px-reveal" key={s.n}>
+            <article className="px-service" key={s.n}>
               <div>
                 <span>{s.n}</span>
                 <b aria-hidden="true">{s.symbol}</b>
@@ -542,7 +299,7 @@ export default function PortfolioExperience() {
       </section>
       <section className="px-now-section" id="learning">
         <div className="px-wrap px-now-grid">
-          <div className="px-reveal">
+          <div>
             <span className="px-kicker">04 / THE NEXT CHAPTER</span>
             <h2>
               Built on Flutter.
@@ -564,7 +321,7 @@ export default function PortfolioExperience() {
               Notes from the journey ↗
             </Link>
           </div>
-          <div className="px-terminal px-reveal">
+          <div className="px-terminal">
             <div className="px-terminal-bar">
               <i />
               <i />
@@ -604,26 +361,19 @@ export default function PortfolioExperience() {
         </div>
       </section>
       <section className="px-section px-wrap" id="experience">
-        <div className="px-section-head px-reveal">
+        <div className="px-section-head">
           <div>
             <span className="px-kicker">05 / EXPERIENCE</span>
             <h2>
-              A few chapters.
-              <br />
-              <span>A lot of shipping.</span>
+              Work experience
             </h2>
           </div>
-          <p>
-            Teams I’ve built with.
-            <br />
-            Lessons I’ve carried forward.
-          </p>
         </div>
         <div className="px-timeline">
           {experience
             .filter((e) => !e.current)
             .map((e, i) => (
-              <details className="px-job px-reveal" key={e.company}>
+              <details className="px-job" key={e.company}>
                 <summary>
                   <span className="px-job-date">{e.date}</span>
                   <div>
@@ -650,7 +400,6 @@ export default function PortfolioExperience() {
             <span className="px-availability">
               <span /> OPEN TO FREELANCE & FULL-TIME
             </span>
-            <span>GOOD WORK STARTS WITH A CONVERSATION.</span>
           </div>
           <a className="px-footer-heading" href={`mailto:${siteConfig.email}`}>
             Your next idea.
@@ -681,9 +430,6 @@ export default function PortfolioExperience() {
           <div className="px-footer-bottom">
             <span>© {new Date().getFullYear()} Muhammad Haddi</span>
             <Link href="/privacy-policy">Privacy</Link>
-            <button aria-pressed={paused} onClick={() => setPaused(!paused)}>
-              {paused ? "Play motion ▷" : "Pause motion Ⅱ"}
-            </button>
             <a href="#top">Back to top ↑</a>
           </div>
         </div>
