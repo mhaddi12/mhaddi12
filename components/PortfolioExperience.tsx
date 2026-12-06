@@ -2,343 +2,207 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { experience, projects, siteConfig } from "@/lib/data";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { experience, projects, siteConfig, whatImBuilding } from "@/lib/data";
 import PortfolioFilm from "./PortfolioFilm";
 import "./portfolio-experience.css";
 
 type Project = (typeof projects)[number];
 
+const disciplines = [
+  {
+    title: "Flutter app development",
+    description: "iOS and Android apps from interface design through release, with reusable components and predictable state management.",
+    tools: ["Flutter", "Dart", "Riverpod"],
+  },
+  {
+    title: "Backend and integrations",
+    description: "APIs, authentication, subscriptions, notifications, and application data tied into your mobile or web product.",
+    tools: ["Node.js", "Firebase", "MongoDB"],
+  },
+  {
+    title: "MVPs and AI features",
+    description: "Turn a product brief into a focused first release, or bring an AI integration into an existing app.",
+    tools: ["REST APIs", "AI integrations"],
+  },
+];
+
 export default function PortfolioExperience() {
   const [paused, setPaused] = useState(false);
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [trackState, setTrackState] = useState({ atStart: true, atEnd: true });
+  const track = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     if (selected) dialog.current?.showModal();
   }, [selected]);
+
+  const updateTrack = useCallback(() => {
+    const rail = track.current;
+    if (!rail) return;
+    const atStart = rail.scrollLeft <= 2;
+    const atEnd = rail.scrollWidth - rail.clientWidth - rail.scrollLeft <= 2;
+    setTrackState((previous) => previous.atStart === atStart && previous.atEnd === atEnd
+      ? previous
+      : { atStart, atEnd });
+  }, []);
+
+  useEffect(() => {
+    const rail = track.current;
+    if (!rail) return;
+    rail.scrollLeft = 0;
+    updateTrack();
+    const resize = new ResizeObserver(updateTrack);
+    resize.observe(rail);
+    return () => resize.disconnect();
+  }, [filter, updateTrack]);
+
+  function moveTrack(direction: -1 | 1) {
+    const rail = track.current;
+    const card = rail?.firstElementChild;
+    if (!rail || !card) return;
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    rail.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: paused || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
   const filtered = projects.filter(
-    (p) =>
-      filter === "All" ||
-      (filter === "Backend"
-        ? p.tags.includes("Node.js")
-        : !p.tags.includes("Node.js")),
+    (project) => filter === "All" || project.tags.includes("Node.js") === (filter === "Backend"),
   );
-  const openProject = (p: Project, button: HTMLButtonElement) => {
+
+  function openProject(project: Project, button: HTMLButtonElement) {
     trigger.current = button;
-    setSelected(p);
-  };
+    setSelected(project);
+  }
+
   return (
     <div className={`px-experience${paused ? " px-paused" : ""}`}>
-      <a className="px-skip" href="#projects">
-        Skip to projects
-      </a>
+      <a className="px-skip" href="#projects">Skip to projects</a>
       <PortfolioFilm
         paused={paused}
         onToggleMotion={() => setPaused((current) => !current)}
         onOpenProject={openProject}
       />
-      <section className="px-section px-wrap" id="projects">
-        <div className="px-section-head">
-          <div>
-            <h2>
-              Project archive
-            </h2>
+      <section className="px-editorial px-wrap" id="projects" aria-labelledby="projects-title">
+        <header className="px-editorial-head">
+          <h2 id="projects-title">Project archive</h2>
+          <p>Case studies from my Flutter and backend work.</p>
+        </header>
+        <div className="px-gallery-toolbar">
+          <div className="px-filters" role="group" aria-label="Filter projects">
+            {["All", "Mobile", "Backend"].map((name) => (
+              <button key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}>
+                {name}
+              </button>
+            ))}
           </div>
-          <p>
-            Case studies from my Flutter and backend work.
-          </p>
-        </div>
-        <div className="px-filters" role="group" aria-label="Filter projects">
-          {["All", "Mobile", "Backend"].map((f) => (
-            <button
-              key={f}
-              className={filter === f ? "active" : ""}
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-            >
-              {f}
-              {f === "All" && <small>{projects.length}</small>}
-            </button>
-          ))}
+          <div className="px-gallery-controls" role="group" aria-label="Scroll projects">
+            <button aria-label="Previous project" disabled={trackState.atStart} onClick={() => moveTrack(-1)}>←</button>
+            <button aria-label="Next project" disabled={trackState.atEnd} onClick={() => moveTrack(1)}>→</button>
+          </div>
         </div>
         <p className="px-sr-only" role="status">{filtered.length} projects</p>
-        <div className="px-projects">
-          {filtered.map((p) => (
-            <article
-              className={`px-project px-project-${p.num}`}
-              key={p.num}
-            >
+        <div className="px-projects" ref={track} onScroll={updateTrack}>
+          {filtered.map((project) => (
+            <article className="px-project" key={project.num}>
               <button
                 className="px-project-open"
-                onClick={(e) => openProject(p, e.currentTarget)}
-                aria-label={`View ${p.name} case study`}
+                onClick={(event) => openProject(project, event.currentTarget)}
+                aria-label={`View ${project.name} case study`}
               >
                 <div className="px-project-art">
-                      <Image
-                    src={p.image}
-                    alt={`${p.name} interface illustration`}
-                    width={800}
-                    height={500}
-                  />
+                  <Image src={project.image} alt="" width={800} height={500} />
                 </div>
                 <div className="px-project-info">
                   <div>
-                    <p>{p.tags.join(" / ")}</p>
-                    <h3>{p.name}</h3>
+                    <p>{project.tags.join(" · ")}</p>
+                    <h3>{project.name}</h3>
                   </div>
-                  <span>↗</span>
+                  <span aria-hidden="true">+</span>
                 </div>
               </button>
             </article>
           ))}
         </div>
       </section>
-      <section className="px-about-section" id="about">
-        <div className="px-wrap px-about-grid">
-          <div className="px-about-visual">
-            <div className="px-photo-halo" />
-            <div className="px-photo-frame">
-              <Image
-                src={siteConfig.image}
-                alt={siteConfig.imageAlt}
-                width={420}
-                height={520}
-                sizes="(max-width: 760px) 85vw, 420px"
-              />
-              <span>
-                MUHAMMAD HADDI
-                <br />
-                <small>THE HUMAN BEHIND THE CODE</small>
-              </span>
-            </div>
-            <div className="px-location">
-              <i /> Lahore, PK <span>↗</span>
-            </div>
-            <span className="px-about-star" aria-hidden="true">
-              ✳
-            </span>
-          </div>
-          <div className="px-about-copy">
-            <span className="px-kicker">02 / A LITTLE ABOUT ME</span>
-            <h2>
-              About me
-            </h2>
-            <p>
-              I’m Haddi, a software engineer who cares as much about how an app
-              feels as how it works. I’ve spent three years shipping Flutter
-              apps with teams across Lahore — from field-team CRMs to
-              livestreaming and subscription products.
-            </p>
-            <p>
-              I like clean architecture, small details, and solving the problem
-              behind the ticket. These days, I’m also getting hands-on with AI
-              engineering, one experiment at a time.
-            </p>
-            <div className="px-about-facts">
-              <div>
-                <strong>3+</strong>
-                <span>YEARS OF CRAFT</span>
-              </div>
-              <div>
-                <strong>10+</strong>
-                <span>APPS SHIPPED</span>
-              </div>
-            </div>
-            <a
-              className="px-secondary"
-              href={siteConfig.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              More about my journey ↗
-            </a>
-          </div>
-        </div>
-      </section>
-      <section className="px-section px-wrap" id="services">
-        <div className="px-section-head">
-          <div>
-            <span className="px-kicker">03 / WHAT I BRING</span>
-            <h2>
-              How I can help
-            </h2>
-          </div>
-          <a className="px-secondary" href="#contact">
-            Let’s build something ↗
-          </a>
-        </div>
+
+      <section className="px-editorial px-wrap" id="services" aria-labelledby="services-title">
+        <header className="px-editorial-head">
+          <h2 id="services-title">How I can help</h2>
+          <a className="px-secondary" href="#film-contact">Discuss a project →</a>
+        </header>
         <div className="px-services">
-          {[
-            {
-              n: "01",
-              symbol: "▱",
-              title: "Mobile experiences",
-              text: "Production-ready Flutter apps for iOS and Android. Thoughtful UI, clean architecture, and the details that make it feel native.",
-              tags: "Flutter · Dart · Riverpod",
-            },
-            {
-              n: "02",
-              symbol: "⌘",
-              title: "Connected products",
-              text: "The backend that makes your app work. APIs, authentication, subscriptions, notifications, and integrations that fit the product.",
-              tags: "Node.js · MongoDB · Firebase",
-            },
-            {
-              n: "03",
-              symbol: "✳",
-              title: "Ideas into first releases",
-              text: "From an early concept to a working MVP. A practical approach to shipping, learning, and improving — including AI API integrations.",
-              tags: "MVPs · REST APIs · AI integrations",
-            },
-          ].map((s) => (
-            <article className="px-service" key={s.n}>
+          {disciplines.map((service) => (
+            <article className="px-service" key={service.title}>
+              <h3>{service.title}</h3>
               <div>
-                <span>{s.n}</span>
-                <b aria-hidden="true">{s.symbol}</b>
+                <p>{service.description}</p>
+                <ul className="px-film-tags" aria-label="Technologies">
+                  {service.tools.map((tool) => <li key={tool}>{tool}</li>)}
+                </ul>
               </div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <small>{s.tags}</small>
             </article>
           ))}
         </div>
       </section>
-      <section className="px-now-section" id="learning">
-        <div className="px-wrap px-now-grid">
-          <div>
-            <span className="px-kicker">04 / THE NEXT CHAPTER</span>
-            <h2>
-              Built on Flutter.
-              <br />
-              <span className="px-gradient">Growing into AI.</span>
-            </h2>
-            <p>
-              I’m learning in public, building small experiments, and connecting
-              the dots between mobile apps and intelligent software.
-            </p>
-            <div className="px-learning-tags">
-              {["LLMs", "AI agents", "LangGraph", "RAG", "MCP", "NestJS"].map(
-                (t) => (
-                  <span key={t}>{t}</span>
-                ),
-              )}
-            </div>
-            <Link className="px-secondary" href="/blog">
-              Notes from the journey ↗
-            </Link>
-          </div>
-          <div className="px-terminal">
-            <div className="px-terminal-bar">
-              <i />
-              <i />
-              <i />
-              <span>haddi / always-learning</span>
-            </div>
-            <div className="px-terminal-body">
-              <p>
-                <span>~</span> what&apos;s next?
-              </p>
-              <div>
-                <span className="px-terminal-line">01</span>
-                <span>foundation:</span>
-                <strong> Flutter & Dart</strong>
-              </div>
-              <div>
-                <span className="px-terminal-line">02</span>
-                <span>exploring:</span>
-                <strong> AI engineering</strong>
-              </div>
-              <div>
-                <span className="px-terminal-line">03</span>
-                <span>building:</span>
-                <strong> agents & integrations</strong>
-              </div>
-              <div>
-                <span className="px-terminal-line">04</span>
-                <span>mindset:</span>
-                <strong> never stop learning</strong>
-              </div>
-              <p className="px-terminal-end">
-                → One experiment at a time.
-                <span className="px-caret" />
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="px-section px-wrap" id="experience">
-        <div className="px-section-head">
-          <div>
-            <span className="px-kicker">05 / EXPERIENCE</span>
-            <h2>
-              Work experience
-            </h2>
-          </div>
-        </div>
+
+      <section className="px-editorial px-wrap" id="experience" aria-labelledby="experience-title">
+        <header className="px-editorial-head">
+          <h2 id="experience-title">Work experience</h2>
+        </header>
         <div className="px-timeline">
-          {experience
-            .filter((e) => !e.current)
-            .map((e, i) => (
-              <details className="px-job" key={e.company}>
-                <summary>
-                  <span className="px-job-date">{e.date}</span>
-                  <div>
-                    <h3>{e.company.split(" · ")[0]}</h3>
-                    <p>{e.title}</p>
-                  </div>
-                  <span className="px-job-badge">
-                    {i === 0 ? "CURRENT" : "LAHORE"}
-                  </span>
-                  <span className="px-job-expand">+</span>
-                </summary>
-                <ul>
-                  {e.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </details>
-            ))}
+          {experience.filter((role) => !role.current).map((role) => (
+            <details className="px-job" key={role.company}>
+              <summary>
+                <span className="px-job-date">{role.date}</span>
+                <span className="px-job-role">
+                  <strong>{role.company.split(" · ")[0]}</strong>
+                  <span>{role.title}</span>
+                </span>
+                <span className="px-job-expand" aria-hidden="true" />
+              </summary>
+              <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+            </details>
+          ))}
         </div>
       </section>
+
+      <section className="px-editorial px-wrap" id="learning" aria-labelledby="learning-title">
+        <header className="px-editorial-head">
+          <h2 id="learning-title">What I’m exploring</h2>
+          <Link className="px-secondary" href="/blog">Read my notes →</Link>
+        </header>
+        <div className="px-experiments">
+          {whatImBuilding.slice(0, 3).map((experiment) => (
+            <article key={experiment.name}>
+              <p className="px-kicker">{experiment.status}</p>
+              <h3>{experiment.name}</h3>
+              <p>{experiment.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <footer className="px-footer" id="contact">
         <div className="px-wrap">
-          <div className="px-footer-top">
-            <span className="px-availability">
-              <span /> OPEN TO FREELANCE & FULL-TIME
-            </span>
-          </div>
-          <a className="px-footer-heading" href={`mailto:${siteConfig.email}`}>
-            Your next idea.
-            <br />
-            <span>Let’s build it.</span>
-            <b>↗</b>
-          </a>
-          <div className="px-footer-contact">
-            <a href={`mailto:${siteConfig.email}`}>{siteConfig.email} ↗</a>
-            <div>
-              <a
-                href={siteConfig.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub ↗
-              </a>
-              <a
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn ↗
-              </a>
-              <Link href="/blog">Blog ↗</Link>
-            </div>
+          <div className="px-footer-main">
+            <h2>Let’s talk.</h2>
+            <a className="px-footer-email" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           </div>
           <div className="px-footer-bottom">
             <span>© {new Date().getFullYear()} Muhammad Haddi</span>
-            <Link href="/privacy-policy">Privacy</Link>
-            <a href="#top">Back to top ↑</a>
+            <nav aria-label="Footer">
+              <a href={siteConfig.github}>GitHub</a>
+              <a href={siteConfig.linkedin}>LinkedIn</a>
+              <Link href="/blog">Blog</Link>
+              <Link href="/privacy-policy">Privacy</Link>
+              <a href="#top">Back to top ↑</a>
+            </nav>
           </div>
         </div>
       </footer>
@@ -373,7 +237,7 @@ export default function PortfolioExperience() {
         {selected && (
           <>
             <span className="px-kicker">
-              PROJECT {selected.num} / CASE STUDY
+              Case study
             </span>
             <h2 id="px-project-title">{selected.name}</h2>
             <Image
@@ -393,7 +257,7 @@ export default function PortfolioExperience() {
                 <p>{text}</p>
               </div>
             ))}
-            <div className="px-learning-tags">
+            <div className="px-case-tags">
               {selected.tags.map((t) => (
                 <span key={t}>{t}</span>
               ))}

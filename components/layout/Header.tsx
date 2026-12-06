@@ -5,8 +5,10 @@ import Link from "next/link";
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuReady, setMenuReady] = useState(false);
 
   useEffect(() => {
+    setMenuReady(true);
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -48,10 +50,13 @@ export default function Header() {
           <Link href="/#services" onClick={closeMenu}>
             Services
           </Link>
+          <Link href="/#experience" onClick={closeMenu}>
+            Experience
+          </Link>
           <Link href="/blog" onClick={closeMenu}>
             Blog
           </Link>
-          <Link href="/#contact" className="nav-cta" onClick={closeMenu}>
+          <Link href="/#film-contact" className="nav-cta" onClick={closeMenu}>
             Get in touch
           </Link>
         </nav>
@@ -63,6 +68,7 @@ export default function Header() {
           }
           aria-expanded={menuOpen}
           aria-controls="navLinks"
+          disabled={!menuReady}
           onClick={() => setMenuOpen((o) => !o)}
         >
           <span />
