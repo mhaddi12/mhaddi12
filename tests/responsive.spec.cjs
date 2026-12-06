@@ -10,25 +10,31 @@ for (const [name, width, height] of [
   test.describe(name, () => {
     test.use({ viewport: { width, height }, hasTouch: width < 600, isMobile: width < 600 });
 
-    test("portfolio sections, project details, and contact work", async ({ page }) => {
+    test("portfolio navigation, employment and case studies work", async ({ page }) => {
       await page.goto("/");
       await page.getByRole("button", { name: "Decline", exact: true }).click();
       await expect(page.getByRole("heading", { name: "Muhammad Haddi", level: 1 })).toBeVisible();
       await expect(page.getByRole("img", { name: /Portrait of Muhammad Haddi/ })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       const navigation = page.getByRole("navigation", { name: "Main navigation" });
-      await navigation.getByRole("link", { name: "Experience" }).click();
-      await expect(page).toHaveURL(/#experience$/);
+      await navigation.getByRole("link", { name: "Employment" }).click();
+      await expect(page).toHaveURL(/\/employment$/);
+      await expect(navigation.getByRole("link", { name: "Employment" })).toHaveAttribute("aria-current", "page");
       await expect(page.getByRole("heading", { name: "Omnisoft" })).toBeVisible();
       await navigation.getByRole("link", { name: "Projects" }).click();
-      const project = page.locator(".cv-project").filter({ has: page.getByRole("heading", { name: "Optima CRM Mobile" }) });
-      await project.getByText("Case study", { exact: true }).click();
-      await expect(project.getByText("Outcome", { exact: true })).toBeVisible();
-      await navigation.getByRole("link", { name: "Contact" }).click();
-      await expect(page.getByRole("link", { name: "Email Muhammad" })).toHaveAttribute("href", /^mailto:/);
+      await expect(page).toHaveURL(/\/projects$/);
+      await expect(page.locator(".pf-project-tile")).toHaveCount(6);
+      await page.getByRole("link", { name: /Optima CRM Mobile/ }).click();
+      await expect(page).toHaveURL(/\/projects\/optima-crm-mobile$/);
+      await expect(page.getByRole("heading", { name: "Outcome" })).toBeVisible();
+      await expect(page.getByRole("img", { name: /Illustrated interface/ })).toBeVisible();
+      await navigation.getByRole("link", { name: "About" }).click();
+      await expect(page.getByRole("heading", { name: "Skills" })).toBeVisible();
+      await expect(page.locator("footer a[href^='mailto:']").first()).toHaveAttribute("href", /^mailto:/);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     });
 
-    test("the résumé is readable and printable", async ({ page }) => {
+    test("the résumé stays readable and printable", async ({ page }) => {
       await page.goto("/");
       await page.getByRole("button", { name: "Decline", exact: true }).click();
       await page.getByRole("link", { name: "View résumé" }).click();

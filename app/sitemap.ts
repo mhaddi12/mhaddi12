@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/data';
+import { caseStudies } from '@/lib/portfolio';
 import { connectDB } from '@/lib/mongodb';
 import { Post } from '@/models/Post';
 
@@ -62,5 +63,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...postRoutes];
+  const portfolioRoutes = ['/employment', '/projects', '/about', ...caseStudies.map(({ slug }) => `/projects/${slug}`)]
+    .map((path) => ({ url: `${baseUrl}${path}`, lastModified: siteUpdated }));
+
+  return [...staticRoutes, ...portfolioRoutes, ...postRoutes];
 }

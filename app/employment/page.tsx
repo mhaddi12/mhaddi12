@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PortfolioFrame from "@/components/PortfolioFrame";
+import { employers } from "@/lib/portfolio";
+
+export const metadata: Metadata = {
+  title: "Employment",
+  description: "Muhammad Haddi’s professional experience building and shipping Flutter apps.",
+  alternates: { canonical: "/employment" },
+};
+
+export default function EmploymentPage() {
+  return (
+    <PortfolioFrame current="/employment">
+      <div className="pf-wrap pf-page">
+        <header className="pf-page-heading">
+          <h1>Employment</h1>
+          <p>Flutter development, product integrations, and mobile releases.</p>
+        </header>
+        <ol className="pf-employment-list">
+          {employers.map((role) => (
+            <li id={role.slug} key={role.slug}>
+              <p className="pf-tile-meta">{role.date}</p>
+              <div>
+                <h2>{role.name}</h2>
+                <p className="pf-role-title">{role.title}</p>
+                <ul>{role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <Link className="pf-button" href="/resume">View résumé</Link>
+      </div>
+    </PortfolioFrame>
+  );
+}
