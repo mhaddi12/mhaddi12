@@ -2,13 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { caseStudies, employers } from "@/lib/portfolio";
 
+export function EmployerLogo({ role }: { role: (typeof employers)[number] }) {
+  return (
+    <span className="pf-company-art" aria-hidden="true">
+      {role.logo ? (
+        <span className="pf-company-logo">
+          <Image src={role.logo} alt="" fill sizes="(max-width: 620px) 158px, 200px" />
+        </span>
+      ) : role.name}
+    </span>
+  );
+}
+
 export function EmploymentCards({ entries }: { entries: typeof employers }) {
   return (
     <ul className="pf-cards pf-employment-cards">
       {entries.map((role) => (
         <li key={role.slug}>
           <Link className="pf-tile" href={`/employment#${role.slug}`}>
-            <span className="pf-company-art" aria-hidden="true">{role.name}</span>
+            <EmployerLogo role={role} />
             <span className="pf-tile-name">{role.name}</span>
             <span className="pf-tile-meta">{role.title} · {role.date}</span>
           </Link>

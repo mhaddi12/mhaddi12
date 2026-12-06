@@ -36,7 +36,7 @@ export default function PortfolioHome() {
             <h2 id="employment-title">Employment</h2>
             <Link className="pf-index-link" href="/employment">All employment <span aria-hidden="true">→</span></Link>
           </div>
-          <EmploymentCards entries={employers.slice(0, 3)} />
+          <EmploymentCards entries={employers} />
         </section>
         <section className="pf-section" id="projects" aria-labelledby="projects-title">
           <div className="pf-section-heading">

@@ -17,8 +17,15 @@ for (const [name, width, height] of [
       await expect(page.getByRole("img", { name: /Portrait of Muhammad Haddi/ })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       const navigation = page.getByRole("navigation", { name: "Main navigation" });
-      await navigation.getByRole("link", { name: "Employment" }).click();
-      await expect(page).toHaveURL(/\/employment$/);
+      const companyTiles = page.locator(".pf-employment-cards .pf-tile");
+      const logos = companyTiles.locator(".pf-company-logo img");
+      await expect(companyTiles).toHaveCount(6);
+      await expect(logos).toHaveCount(6);
+      await companyTiles.getByText("DD Teck Ltd", { exact: true }).click();
+      await expect(page).toHaveURL(/\/employment#dd-teck-ltd$/);
+      await expect(page.getByRole("heading", { name: "DD Teck Ltd" })).toBeVisible();
+      await expect(page.getByText(/DD Teck seller portal/)).toBeVisible();
+      await expect(page.locator(".pf-employment-list .pf-company-logo img")).toHaveCount(6);
       await expect(navigation.getByRole("link", { name: "Employment" })).toHaveAttribute("aria-current", "page");
       await expect(page.getByRole("heading", { name: "Omnisoft" })).toBeVisible();
       await navigation.getByRole("link", { name: "Projects" }).click();

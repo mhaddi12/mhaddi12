@@ -242,20 +242,42 @@ html:has(.pf-site) { scroll-padding-top: 24px; }
 
 .pf-company-art {
   aspect-ratio: 16 / 9;
-  background:
-    linear-gradient(150deg, #f2fbff13, transparent 70%),
-    var(--pf-tile-bg, #274967);
-  color: white;
   display: grid;
   place-items: center;
-  padding: 13px;
+  padding: 15px;
   text-align: center;
-  font: 800 clamp(1.12rem, 2.2vw, 1.8rem)/1.1 var(--font-space), sans-serif;
-  letter-spacing: -.03em;
+  border: 1px solid var(--pf-rule);
+  background: #f0f4f8;
+  color: var(--pf-ink);
+  font: 700 1.12rem/1.2 var(--font-space), sans-serif;
 }
 
-.pf-employment-cards > li:nth-child(2) { --pf-tile-bg: #346658; }
-.pf-employment-cards > li:nth-child(3) { --pf-tile-bg: #534260; }
+.pf-company-logo {
+  position: relative;
+  width: min(75%, 200px);
+  height: min(76%, 93px);
+}
+
+.pf-company-logo img {
+  object-fit: contain;
+}
+
+.pf-employer-heading {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.pf-employer-heading .pf-company-art {
+  width: 122px;
+  padding: 8px;
+  font-size: .76rem;
+}
+
+.pf-employer-heading .pf-company-logo {
+  width: 100%;
+  height: 100%;
+}
 
 .pf-project-art {
   aspect-ratio: 16 / 10;
