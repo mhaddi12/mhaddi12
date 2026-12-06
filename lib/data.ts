@@ -183,7 +183,7 @@ export const experience = [
   },
   {
     version: 'v6.0',
-    date: 'Nov 2025 – Present',
+    date: 'Former role · Joined Nov 2025',
     title: 'Flutter Developer',
     current: false,
     company: 'Omnisoft · Lahore',
