@@ -3,24 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { experience, heroStats, projects, siteConfig } from "@/lib/data";
+import { experience, projects, siteConfig } from "@/lib/data";
+import PortfolioFilm from "./PortfolioFilm";
 import "./portfolio-experience.css";
 
 type Project = (typeof projects)[number];
 
-const chapters = [
-  { id: "top", label: "Intro" },
-  { id: "projects", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "services", label: "Services" },
-  { id: "learning", label: "Learning" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
-];
-
 export default function PortfolioExperience() {
   const [paused, setPaused] = useState(false);
-  const [chapter, setChapter] = useState("top");
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -28,37 +18,6 @@ export default function PortfolioExperience() {
   useEffect(() => {
     if (selected) dialog.current?.showModal();
   }, [selected]);
-  useEffect(() => {
-    const sections = chapters.map(({ id }) => document.getElementById(id)).reverse();
-    let frame: number | null = null;
-
-    function update() {
-      frame = null;
-      const { scrollHeight, clientHeight, scrollTop } = document.documentElement;
-      if (scrollTop > 0 && scrollHeight - clientHeight - scrollTop <= 2) {
-        setChapter("contact");
-        return;
-      }
-      const chapterLine = window.innerHeight * 0.4;
-      const current = sections.find((section) =>
-        section && section.getBoundingClientRect().top <= chapterLine,
-      );
-      setChapter(current?.id ?? "top");
-    }
-
-    function scheduleUpdate() {
-      if (frame === null) frame = requestAnimationFrame(update);
-    }
-
-    update();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      if (frame !== null) cancelAnimationFrame(frame);
-    };
-  }, []);
   const filtered = projects.filter(
     (p) =>
       filter === "All" ||
@@ -75,67 +34,16 @@ export default function PortfolioExperience() {
       <a className="px-skip" href="#projects">
         Skip to projects
       </a>
-      <section className="px-hero" id="top" aria-labelledby="portfolio-title">
-        <div className="px-wrap px-hero-grid">
-          <div className="px-hero-copy">
-            <p className="px-kicker">Founder & CEO of HaddiDev · Lahore, Pakistan</p>
-            <h1 id="portfolio-title">Muhammad<br /><span>Haddi.</span></h1>
-            <p className="px-intro">
-              I build Flutter apps for iOS and Android and Node.js APIs through
-              HaddiDev, my independent software development brand.
-            </p>
-            <div className="px-actions">
-              <a className="px-button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-              <a className="px-secondary" href="#contact">Get in touch</a>
-            </div>
-          </div>
-          <figure className="px-portrait">
-            <div className="px-portrait-media">
-              <Image
-                src={siteConfig.image}
-                alt={siteConfig.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 700px) 86vw, (max-width: 1410px) 43vw, 560px"
-              />
-            </div>
-            <figcaption className="px-portrait-caption">
-              <span className="px-availability"><span /> Open to freelance and full-time work</span>
-            </figcaption>
-          </figure>
-          <dl className="px-hero-facts" aria-label="Career highlights">
-            {heroStats.map(({ n, l }) => (
-              <div key={l}><dt>{l === "Years" ? "Years building" : l}</dt><dd>{n}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
-      <nav className="px-chapters" aria-label="Portfolio chapters">
-        <div className="px-wrap px-chapters-inner">
-          <div className="px-chapter-links">
-            {chapters.map(({ id, label }) => (
-              <a key={id} href={`#${id}`} aria-current={chapter === id ? "location" : undefined}>
-                {label}
-              </a>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="px-motion"
-            onClick={() => setPaused(!paused)}
-            aria-pressed={paused}
-          >
-            <span className="px-motion-icon" aria-hidden="true" />
-            <span>Pause motion</span>
-          </button>
-        </div>
-      </nav>
+      <PortfolioFilm
+        paused={paused}
+        onToggleMotion={() => setPaused((current) => !current)}
+        onOpenProject={openProject}
+      />
       <section className="px-section px-wrap" id="projects">
         <div className="px-section-head">
           <div>
-            <span className="px-kicker">01 / SELECTED WORK</span>
             <h2>
-              Selected projects
+              Project archive
             </h2>
           </div>
           <p>

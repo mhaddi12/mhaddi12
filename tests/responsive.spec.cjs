@@ -11,11 +11,15 @@ for (const [name, viewport, isMobile] of [
     test.use({ viewport, hasTouch: isMobile, isMobile });
     test("homepage has no horizontal overflow and core interactions work", async ({ page }) => {
       await page.goto("/", { waitUntil: "domcontentloaded" });
+      await page.getByRole("button", { name: "Decline", exact: true }).click();
       await expect(page.locator(".px-hero h1")).toBeVisible();
-      await expect(page.locator(".px-portrait img")).toBeVisible();
+      await expect(page.locator(".px-film-portrait img")).toBeVisible();
       await expect(page.getByRole("link", { name: "Intro", exact: true })).toHaveAttribute("aria-current", "location");
-      await page.getByRole("link", { name: "Explore my work" }).click();
+      await page.getByRole("link", { name: "Work", exact: true }).click();
       await expect(page.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "location");
+      await expect(page.locator(".px-film")).toHaveAttribute("data-scene", "film-work");
+      await expect(page.locator(".px-film-desk")).toHaveCSS("opacity", "1");
+      await page.getByRole("link", { name: "Browse all 6 projects" }).click();
       await expect(page.getByRole("button", { name: "Backend", exact: true })).toBeVisible();
       await page.getByRole("button", { name: "Backend", exact: true }).click();
       await expect(page.getByRole("button", { name: "Backend", exact: true })).toHaveAttribute("aria-pressed", "true");
