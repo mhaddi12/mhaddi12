@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: 'Muhammad Haddi',
-  title: 'Muhammad Haddi | Flutter Developer · HaddiDev',
+  title: 'Muhammad Haddi | Software Engineer · HaddiDev',
   description:
-    'Muhammad Haddi builds Flutter mobile apps and Node.js APIs through HaddiDev. Explore projects, technical skills, and software development services.',
+    'Muhammad Haddi is a software engineer at DD Teck Ltd working on Shopify integrations, backend APIs, and full-stack applications, with projects in mobile development and AI.',
   url: 'https://haddidev.xyz',
-  updated: '2026-12-06',
+  updated: '2026-12-07',
   privacyUpdated: '2026-06-26',
   image: '/profile.png',
   imageAlt: 'Portrait of Muhammad Haddi, Software Engineer',
@@ -30,6 +30,11 @@ export const heroStats = [
 ];
 
 export const skills = [
+  {
+    name: 'Commerce and Full-Stack Development',
+    status: 'experienced' as const,
+    tags: ['Shopify', 'Next.js', 'React', 'PostgreSQL', 'Catalogue Imports', 'SKU Matching'],
+  },
   {
     name: 'Mobile Development',
     status: 'experienced' as const,
@@ -171,14 +176,15 @@ export const experience = [
     ],
   },
   {
-    version: 'DD Teck project work',
+    version: 'DD Teck Ltd',
     date: 'Present',
     title: 'Software Engineer',
     current: false,
     company: 'DD Teck Ltd',
     bullets: [
-      'Develop the DD Teck seller portal and support its Shopify catalogue workflows.',
-      'Work on SKU-based product imports and validate product data in staging.',
+      'Develop full-stack features for the DD Teck seller portal, including seller and admin workflows.',
+      'Build Shopify catalogue imports that match products and variants by SKU and validate data in staging.',
+      'Work on the portal’s backend APIs and PostgreSQL data layer.',
     ],
   },
   {

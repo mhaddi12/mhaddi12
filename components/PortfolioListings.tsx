@@ -4,7 +4,7 @@ import { caseStudies, employers } from "@/lib/portfolio";
 
 export function EmployerLogo({ role }: { role: (typeof employers)[number] }) {
   return (
-    <span className="pf-company-art" aria-hidden="true">
+    <span className="pf-company-art" data-employer={role.slug} aria-hidden="true">
       {role.logo ? (
         <span className="pf-company-logo">
           <Image src={role.logo} alt="" fill sizes="(max-width: 620px) 158px, 200px" />

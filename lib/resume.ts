@@ -1,9 +1,9 @@
 import { experience, projects } from "./data";
 
-export const professionalTitle = "Flutter Developer";
+export const professionalTitle = "Software Engineer";
 
 export const professionalSummary =
-  "I build and ship Flutter apps for iOS and Android, from the interface and state management to subscriptions, integrations, and app store releases.";
+  "I build full-stack applications, backend APIs, and Shopify integrations. At DD Teck Ltd, I work on the seller portal and its product catalogue. I also build Flutter apps and prototype AI workflows.";
 
 export const workHistory = experience.filter((role) => !role.current);
 
@@ -14,10 +14,10 @@ export const education = {
 };
 
 export const skillGroups = [
-  { label: "Mobile", stack: "Flutter, Dart, iOS, Android, Riverpod" },
-  { label: "Backend", stack: "Node.js, REST APIs, Firebase, MongoDB" },
-  { label: "Integrations", stack: "RevenueCat, Agora, Google Maps, AWS SES" },
-  { label: "Delivery", stack: "Git, GitHub, App Store Connect, Google Play Console" },
+  { label: "Full stack", stack: "Next.js, React, Flutter, Dart" },
+  { label: "Backend and data", stack: "Node.js, REST APIs, PostgreSQL, MongoDB, Firebase" },
+  { label: "Commerce", stack: "Shopify, catalogue imports, SKU matching, product variants" },
+  { label: "AI prototyping", stack: "OpenAI API, LangGraph, tool calling" },
 ];
 
 const projectSummaries: Record<string, string> = {
