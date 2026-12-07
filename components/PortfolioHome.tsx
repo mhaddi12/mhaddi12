@@ -9,41 +9,31 @@ export default function PortfolioHome() {
   return (
     <PortfolioFrame current="/">
       <section className="pf-blueprint" aria-labelledby="pf-title">
-        <div className="pf-wrap pf-blueprint-inner">
-          <p className="pf-drawing-key">HaddiDev / Flutter development</p>
+        <div className="pf-blueprint-inner">
           <div className="pf-title-guide">
-            <h1 id="pf-title">{siteConfig.name}</h1>
+            <h1 id="pf-title"><span>Muhammad</span>{" "}<span>Haddi</span></h1>
           </div>
-          <p className="pf-drawing-key pf-drawing-location">{siteConfig.location}</p>
+          <p>Software engineer <span aria-hidden="true">/</span> {siteConfig.location}</p>
         </div>
       </section>
 
       <div className="pf-wrap">
         <section className="pf-intro" id="about" aria-labelledby="intro-title">
+          <h2 id="intro-title"><strong>Hi, I’m Muhammad.</strong> I’m a software engineer at DD Teck Ltd and build Flutter apps for iOS and Android.</h2>
           <Image className="pf-portrait" src={siteConfig.image} alt={siteConfig.imageAlt}
-            width={360} height={360} sizes="(max-width: 620px) 108px, 154px" priority />
-          <div>
-            <h2 id="intro-title">Hi, I’m Muhammad. I build Flutter apps for iOS and Android.</h2>
-            <p>I work on app architecture, subscriptions, and integrations, and take releases through the App Store and Google Play.</p>
-            <div className="pf-intro-links">
-              <Link className="pf-button" href="/resume">View résumé</Link>
-              <ContactLinks />
-            </div>
-          </div>
+            width={360} height={360} sizes="(max-width: 620px) 168px, 248px" priority />
+          <ContactLinks />
+          <Link className="pf-button" href="/resume">View résumé</Link>
         </section>
         <section className="pf-section" id="experience" aria-labelledby="employment-title">
-          <div className="pf-section-heading">
-            <h2 id="employment-title">Employment</h2>
-            <Link className="pf-index-link" href="/employment">All employment <span aria-hidden="true">→</span></Link>
-          </div>
+          <h2 className="pf-section-heading" id="employment-title">Employment</h2>
           <EmploymentCards entries={employers} />
+          <Link className="pf-index-link" href="/employment">All employment <span aria-hidden="true">→</span></Link>
         </section>
         <section className="pf-section" id="projects" aria-labelledby="projects-title">
-          <div className="pf-section-heading">
-            <h2 id="projects-title">Selected projects</h2>
-            <Link className="pf-index-link" href="/projects">All projects <span aria-hidden="true">→</span></Link>
-          </div>
+          <h2 className="pf-section-heading" id="projects-title">Selected projects</h2>
           <ProjectCards entries={caseStudies.slice(0, 3)} />
+          <Link className="pf-index-link" href="/projects">All projects <span aria-hidden="true">→</span></Link>
         </section>
       </div>
     </PortfolioFrame>

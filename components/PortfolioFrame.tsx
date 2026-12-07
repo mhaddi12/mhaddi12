@@ -7,8 +7,8 @@ const navigation = [
   { href: "/", label: "Home" },
   { href: "/employment", label: "Employment" },
   { href: "/projects", label: "Projects" },
-  { href: "/about", label: "About" },
   { href: "/resume", label: "Résumé" },
+  { href: "/about", label: "About" },
 ];
 
 export function ContactLinks() {
@@ -28,7 +28,6 @@ export default function PortfolioFrame({ current, children }: { current: string;
       <header className="pf-header">
         <div className="pf-wrap pf-header-inner">
           <Link className="pf-brand" href="/">
-            <span className="pf-monogram" aria-hidden="true">MH</span>
             {siteConfig.name}
           </Link>
           <nav aria-label="Main navigation">
@@ -43,7 +42,7 @@ export default function PortfolioFrame({ current, children }: { current: string;
         <div className="pf-wrap">
           <div className="pf-footer-main">
             <div>
-              <h2>Have a project in mind?</h2>
+              <h2>Contact</h2>
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
             </div>
             <ContactLinks />
