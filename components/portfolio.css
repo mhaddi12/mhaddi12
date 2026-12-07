@@ -288,45 +288,47 @@ html:has(.pf-site) { scroll-padding-top: 24px; }
   text-align: center;
   border: 1px solid var(--pf-rule);
   border-top: 3px solid var(--pf-company-accent, var(--pf-blue));
-  background: var(--pf-company-background, #f5f7fa);
-  color: var(--pf-ink);
+  background: var(--pf-company-background, var(--pf-navy));
+  color: #fff;
   font: 700 1.12rem/1.2 var(--font-space), sans-serif;
 }
 
 .pf-company-art[data-employer="dd-teck-ltd"] {
-  --pf-company-background: #ffd9df;
-  --pf-company-accent: #e31b3b;
+  --pf-company-background: #b81034;
+  --pf-company-accent: #ff486a;
 }
 .pf-company-art[data-employer="omnisoft"] {
-  --pf-company-background: #d3eaff;
-  --pf-company-accent: #0079df;
+  --pf-company-background: #075cc6;
+  --pf-company-accent: #3db5ff;
 }
 .pf-company-art[data-employer="optima-geeks"] {
-  --pf-company-background: #dae2ff;
-  --pf-company-accent: #3054c1;
+  --pf-company-background: #303bb1;
+  --pf-company-accent: #7293ff;
 }
 .pf-company-art[data-employer="digixvally-llc"] {
-  --pf-company-background: #072231;
+  --pf-company-background: #073d43;
   --pf-company-accent: #36efad;
+  --pf-logo-background: transparent;
 }
 .pf-company-art[data-employer="bitlogicx"] {
-  --pf-company-background: #ffdfd5;
-  --pf-company-accent: #b63b31;
+  --pf-company-background: #a63121;
+  --pf-company-accent: #ff765e;
 }
 .pf-company-art[data-employer="xiist"] {
-  --pf-company-background: #cff4ff;
-  --pf-company-accent: #017dbe;
+  --pf-company-background: #00608f;
+  --pf-company-accent: #43d5ff;
 }
-.pf-company-art[data-employer="xiist"] img { mix-blend-mode: multiply; }
 
 .pf-company-logo {
   position: relative;
-  width: min(75%, 200px);
-  height: min(76%, 93px);
+  width: min(78%, 200px);
+  height: min(78%, 93px);
+  background: var(--pf-logo-background, #fff);
 }
 
 .pf-company-logo img {
   object-fit: contain;
+  padding: clamp(6px, 1vw, 12px);
 }
 
 .pf-employer-heading {
@@ -345,6 +347,8 @@ html:has(.pf-site) { scroll-padding-top: 24px; }
   width: 100%;
   height: 100%;
 }
+
+.pf-employer-heading .pf-company-logo img { padding: 5px; }
 
 .pf-project-art {
   aspect-ratio: 16 / 10;
