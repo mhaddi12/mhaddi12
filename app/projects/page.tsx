@@ -5,7 +5,7 @@ import { caseStudies } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Flutter and backend case studies by Muhammad Haddi.",
+  description: "Software engineering case studies by Muhammad Haddi, covering mobile applications, integrations, and backend systems.",
   alternates: { canonical: "/projects" },
 };
 

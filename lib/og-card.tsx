@@ -48,7 +48,7 @@ export function OgCard() {
               letterSpacing: -1,
             }}
           >
-            Flutter developer in Lahore
+            Software Engineer at DD Teck Ltd
           </div>
           <div
             style={{
@@ -58,7 +58,7 @@ export function OgCard() {
               color: '#9A9AA2',
             }}
           >
-            Production mobile apps, Node.js backends, and AI integrations.
+            Shopify integrations, backend systems, full-stack apps, and AI prototypes.
           </div>
         </div>
       </div>

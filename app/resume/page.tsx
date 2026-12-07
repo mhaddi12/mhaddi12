@@ -8,7 +8,7 @@ import "@/components/resume-portfolio.css";
 export const metadata: Metadata = {
   title: "Résumé",
   alternates: { canonical: "/resume" },
-  description: "Résumé of Muhammad Haddi, Flutter developer in Lahore, Pakistan.",
+  description: "Résumé of Muhammad Haddi, Software Engineer at DD Teck Ltd in Lahore, Pakistan.",
 };
 
 export default function ResumePage() {

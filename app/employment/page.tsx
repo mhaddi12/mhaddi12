@@ -6,7 +6,7 @@ import { employers } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "Employment",
-  description: "Muhammad Haddi’s professional experience building and shipping Flutter apps.",
+  description: "Muhammad Haddi’s software engineering experience across Shopify, full-stack applications, backend systems, and mobile development.",
   alternates: { canonical: "/employment" },
 };
 
@@ -16,7 +16,7 @@ export default function EmploymentPage() {
       <div className="pf-wrap pf-page">
         <header className="pf-page-heading">
           <h1>Employment</h1>
-          <p>Flutter development, product integrations, and mobile releases.</p>
+          <p>From mobile apps and product integrations to full-stack commerce and backend systems at DD Teck Ltd.</p>
         </header>
         <ol className="pf-employment-list">
           {employers.map((role) => (

@@ -19,7 +19,8 @@ export default function PortfolioHome() {
 
       <div className="pf-wrap">
         <section className="pf-intro" id="about" aria-labelledby="intro-title">
-          <h2 id="intro-title"><strong>Hi, I’m Muhammad.</strong> I’m a software engineer at DD Teck Ltd and build Flutter apps for iOS and Android.</h2>
+          <h2 id="intro-title"><strong>Hi, I’m Muhammad.</strong> I’m a software engineer at DD Teck Ltd, working across Shopify, backend systems, and full-stack applications.</h2>
+          <p>I also build Flutter apps and prototype AI workflows.</p>
           <Image className="pf-portrait" src={siteConfig.image} alt={siteConfig.imageAlt}
             width={360} height={360} sizes="(max-width: 620px) 168px, 248px" priority />
           <ContactLinks />
@@ -34,6 +35,15 @@ export default function PortfolioHome() {
           <h2 className="pf-section-heading" id="projects-title">Selected projects</h2>
           <ProjectCards entries={caseStudies.slice(0, 3)} />
           <Link className="pf-index-link" href="/projects">All projects <span aria-hidden="true">→</span></Link>
+        </section>
+        <section className="pf-section pf-system" id="system-design" aria-labelledby="system-title">
+          <h2 id="system-title">Designing a Shopify catalogue import</h2>
+          <p>For the DD Teck seller portal, SKU matching connects catalogue updates to the right product variants.</p>
+          <ol className="pf-system-flow">
+            <li><strong>Shopify export</strong><span>Read product and variant rows from a CSV.</span></li>
+            <li><strong>Import preview</strong><span>Match variants by SKU and flag duplicates before import.</span></li>
+            <li><strong>Seller catalogue</strong><span>Save accepted product and variant data in PostgreSQL.</span></li>
+          </ol>
         </section>
       </div>
     </PortfolioFrame>
