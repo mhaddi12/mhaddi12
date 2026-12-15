@@ -58,7 +58,7 @@ export function OgCard() {
               color: '#9A9AA2',
             }}
           >
-            Shopify integrations, backend systems, full-stack apps, and AI prototypes.
+            Backend systems, Shopify integrations, and applied AI.
           </div>
         </div>
       </div>

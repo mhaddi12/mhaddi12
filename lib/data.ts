@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: 'Muhammad Haddi',
-  title: 'Muhammad Haddi | Software Engineer · HaddiDev',
+  title: 'Muhammad Haddi | Software Engineer at DD Teck Ltd',
   description:
-    'Muhammad Haddi is a software engineer at DD Teck Ltd working on Shopify integrations, backend APIs, and full-stack applications, with projects in mobile development and AI.',
+    'Muhammad Haddi is a software engineer focused on backend development, Shopify integrations and applied AI. See his work on the DD Teck Sellers wholesale portal.',
   url: 'https://haddidev.xyz',
-  updated: '2026-12-07',
+  updated: '2026-12-15',
   privacyUpdated: '2026-06-26',
   image: '/profile.png',
   imageAlt: 'Portrait of Muhammad Haddi, Software Engineer',
@@ -182,9 +182,9 @@ export const experience = [
     current: false,
     company: 'DD Teck Ltd',
     bullets: [
-      'Develop full-stack features for the DD Teck seller portal, including seller and admin workflows.',
-      'Build Shopify catalogue imports that match products and variants by SKU and validate data in staging.',
-      'Work on the portal’s backend APIs and PostgreSQL data layer.',
+      'Develop backend APIs and PostgreSQL workflows for the DD Teck seller portal, including seller and admin operations.',
+      'Build Shopify catalogue imports that match variants by SKU and validate product changes in staging.',
+      'Contribute to seller ordering, wallet payments and refunds, and split-shipment tracking.',
     ],
   },
   {
@@ -252,6 +252,19 @@ export const experience = [
 ];
 
 export const projects = [
+  {
+    num: '07',
+    name: 'DD Teck Sellers',
+    image: '/employers/ddteck.webp',
+    imageKind: 'logo',
+    icon: '🏪',
+    accent: 'from-cyan to-violet',
+    description: 'A wholesale seller portal backed by PostgreSQL and a Shopify-sourced product catalogue.',
+    challenge: 'Sellers need accurate product, price and stock information when placing orders. The admin team needs to review catalogue changes and support orders, payments and fulfilment.',
+    solution: 'I build backend workflows for the portal. The Shopify CSV import previews changes, matches variants by SKU and validates prices before activation. PostgreSQL supports seller orders, wallet payments, refunds and shipment tracking. I also worked on a product chatbot that uses catalogue information to answer questions and offers support when the information is missing.',
+    impact: 'Admins can review catalogue changes before activating products. Sellers can order from the wholesale catalogue and follow payment and fulfilment through their accounts.',
+    tags: ['Node.js', 'PostgreSQL', 'Shopify', 'Next.js', 'OpenAI API'],
+  },
   {
     num: '01',
     name: 'Optima CRM Mobile',

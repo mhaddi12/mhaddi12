@@ -7,7 +7,7 @@ import { education, professionalSummary, skillGroups } from "@/lib/resume";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Muhammad Haddi, a software engineer in Lahore working across Shopify, backend systems, full-stack development, and AI prototyping.",
+  description: "About Muhammad Haddi, a software engineer in Lahore working on backend systems, Shopify integrations and applied AI.",
   alternates: { canonical: "/about" },
 };
 

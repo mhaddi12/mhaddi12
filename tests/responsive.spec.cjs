@@ -30,7 +30,13 @@ for (const [name, width, height] of [
       await expect(page.getByRole("heading", { name: "Omnisoft" })).toBeVisible();
       await navigation.getByRole("link", { name: "Projects" }).click();
       await expect(page).toHaveURL(/\/projects$/);
-      await expect(page.locator(".pf-project-tile")).toHaveCount(6);
+      await expect(page.locator(".pf-project-tile")).toHaveCount(7);
+      await page.getByRole("link", { name: /DD Teck Sellers/ }).click();
+      await expect(page).toHaveURL(/\/projects\/dd-teck-sellers$/);
+      await expect(page.getByRole("heading", { name: "DD Teck Sellers" })).toBeVisible();
+      await expect(page.getByRole("img", { name: "DD Teck logo" })).toBeVisible();
+      await expect(page.getByText(/The Shopify CSV import previews changes/)).toBeVisible();
+      await navigation.getByRole("link", { name: "Projects" }).click();
       await page.getByRole("link", { name: /Optima CRM Mobile/ }).click();
       await expect(page).toHaveURL(/\/projects\/optima-crm-mobile$/);
       await expect(page.getByRole("heading", { name: "Outcome" })).toBeVisible();
@@ -48,6 +54,7 @@ for (const [name, width, height] of [
       await expect(page).toHaveURL(/\/resume$/);
       await expect(page.getByRole("heading", { name: "Education" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Technical skills" })).toBeVisible();
+      await expect(page.getByText("DD Teck Sellers", { exact: true })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       await page.evaluate(() => { window.print = () => document.body.setAttribute("data-print-requested", "true"); });
       await page.getByRole("button", { name: "Print or save PDF" }).click();
