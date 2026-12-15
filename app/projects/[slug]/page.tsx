@@ -38,9 +38,9 @@ export default async function CaseStudyPage({ params }: Props) {
             {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
         </header>
-        <figure className="pf-case-image">
-          <Image src={project.image} alt={`Illustrated interface for ${project.name}`} width={800} height={500} priority />
-          <figcaption>Interface illustration</figcaption>
+        <figure className="pf-case-image" data-image-kind={project.imageKind}>
+          <Image src={project.image} alt={project.imageKind === "logo" ? "DD Teck logo" : `Illustrated interface for ${project.name}`} width={800} height={500} priority />
+          {project.imageKind !== "logo" && <figcaption>Interface illustration</figcaption>}
         </figure>
         <div className="pf-case-details">
           <section><h2>Challenge</h2><p>{project.challenge}</p></section>

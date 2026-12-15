@@ -1,18 +1,18 @@
 # Muhammad Haddi
 
-**Founder & CEO, HaddiDev | Full-Stack Mobile Developer**
+**Software Engineer at DD Teck Ltd | Backend, Shopify Integrations & Applied AI**
 
-I am Muhammad Haddi, the founder and CEO of **HaddiDev**, an independent, founder-led software development brand based in Pakistan. I build practical, scalable digital products with a focus on mobile applications, backend APIs, and reliable user experiences.
+I’m Muhammad Haddi, a software engineer based in Pakistan and the founder of **HaddiDev**. At DD Teck Ltd, I work on the wholesale seller portal, including Shopify catalogue imports, PostgreSQL workflows, orders and payments. My current focus is backend engineering, Shopify integrations and applied AI.
 
 ## About HaddiDev
 
-**HaddiDev** develops software solutions for businesses and individuals, with expertise in Flutter mobile applications, Node.js backend development, REST APIs, and PostgreSQL databases.
+**HaddiDev** is where I share my software projects and write about engineering.
 
 - **Founder & CEO:** Muhammad Haddi
 - **Website:** https://haddidev.xyz
 - **Location:** Pakistan
-- **Core technologies:** Flutter, Dart, Node.js, JavaScript, PostgreSQL
-- **Focus:** Mobile apps, backend systems, APIs, and software products
+- **Core technologies:** Node.js, PostgreSQL, Shopify, Next.js, Flutter
+- **Featured project:** [DD Teck Sellers](https://haddidev.xyz/projects/dd-teck-sellers)
 
 ## Connect
 

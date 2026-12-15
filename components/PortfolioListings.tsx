@@ -36,7 +36,7 @@ export function ProjectCards({ entries }: { entries: typeof caseStudies }) {
       {entries.map((project) => (
         <li key={project.slug}>
           <Link className="pf-tile pf-project-tile" href={`/projects/${project.slug}`}>
-            <span className="pf-project-art">
+            <span className="pf-project-art" data-image-kind={project.imageKind}>
               <Image src={project.image} alt="" width={800} height={500} />
             </span>
             <span className="pf-tile-name">{project.name}</span>

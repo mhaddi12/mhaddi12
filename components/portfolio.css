@@ -367,6 +367,17 @@ html:has(.pf-site) { scroll-padding-top: 24px; }
   object-fit: contain;
 }
 
+.pf-project-art[data-image-kind="logo"],
+.pf-case-image[data-image-kind="logo"] {
+  background: #16344e;
+}
+
+.pf-project-art[data-image-kind="logo"] img,
+.pf-case-image[data-image-kind="logo"] img {
+  padding: 14% 15%;
+  object-fit: contain;
+}
+
 .pf-tile-name {
   margin-top: 5px;
   font-weight: 700;
@@ -479,6 +490,10 @@ html:has(.pf-site) { scroll-padding-top: 24px; }
   width: 100%;
   height: auto;
   display: block;
+}
+
+.pf-case-image[data-image-kind="logo"] img {
+  height: clamp(160px, 36vw, 320px);
 }
 
 .pf-case-image figcaption {
