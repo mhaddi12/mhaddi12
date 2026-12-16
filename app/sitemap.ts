@@ -6,6 +6,8 @@ import { Post } from '@/models/Post';
 
 export const revalidate = 3600;
 
+const singletonExamplesFixed = new Date('2026-12-16');
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = new URL(siteConfig.url);
   const siteUpdated = new Date(siteConfig.updated);
@@ -57,12 +59,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const postRoutes: MetadataRoute.Sitemap = [...postDates].map(([slug, publishedAt]) => ({
-    url: new URL(`/blog/${encodeURIComponent(slug)}`, baseUrl).href,
-    lastModified: publishedAt,
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+  const postRoutes: MetadataRoute.Sitemap = [...postDates].map(([slug, publishedAt]) => {
+    const lastModified = slug === 'singleton-explained-in-simple-words'
+      && (!publishedAt || publishedAt < singletonExamplesFixed)
+      ? singletonExamplesFixed
+      : publishedAt;
+    return {
+      url: new URL(`/blog/${encodeURIComponent(slug)}`, baseUrl).href,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    };
+  });
 
   const portfolioRoutes = ['/employment', '/projects', '/about', ...caseStudies.map(({ slug }) => `/projects/${slug}`)]
     .map((path) => ({ url: new URL(path, baseUrl).href, lastModified: siteUpdated }));
