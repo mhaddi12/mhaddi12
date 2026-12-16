@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import type { Root } from 'hast';
+import ReactMarkdown, { type ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import 'highlight.js/styles/github-dark.css';
@@ -24,8 +25,9 @@ function CopyButton({ codeRef }: { codeRef: React.RefObject<HTMLPreElement | nul
   );
 }
 
-function CodeBlock({ children, ...props }: React.HTMLAttributes<HTMLPreElement>) {
+function CodeBlock({ children, ...props }: React.HTMLAttributes<HTMLPreElement> & ExtraProps) {
   const ref = useRef<HTMLPreElement>(null);
+  delete props.node;
 
   return (
     <div className="code-block-wrapper">
@@ -37,20 +39,35 @@ function CodeBlock({ children, ...props }: React.HTMLAttributes<HTMLPreElement>)
   );
 }
 
-export default function BlogContent({ content }: { content: string }) {
-  const paragraphs = content.split(/\n\n+/);
-  const mid = Math.max(1, Math.floor(paragraphs.length / 2));
-  const firstHalf = paragraphs.slice(0, mid).join('\n\n');
-  const secondHalf = paragraphs.slice(mid).join('\n\n');
+function rehypeInlineBlogAd() {
+  return (tree: Root) => {
+    const blocks = tree.children.filter((node) => node.type === 'element');
+    if (blocks.length === 0) return;
 
+    const nextBlock = blocks[Math.ceil(blocks.length / 2)];
+    const index = nextBlock ? tree.children.indexOf(nextBlock) : tree.children.length;
+    tree.children.splice(index, 0, {
+      type: 'element',
+      tagName: 'div',
+      properties: { dataBlogInlineAd: true },
+      children: [],
+    });
+  };
+}
+
+export default function BlogContent({ content }: { content: string }) {
   return (
     <div className="blog-content">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={{ pre: CodeBlock }}>
-        {firstHalf}
-      </ReactMarkdown>
-      <InlineBlogAd index={0} />
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={{ pre: CodeBlock }}>
-        {secondHalf}
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeHighlight, rehypeInlineBlogAd]}
+        components={{
+          pre: CodeBlock,
+          div: ({ node, ...props }) =>
+            node?.properties.dataBlogInlineAd ? <InlineBlogAd index={0} /> : <div {...props} />,
+        }}
+      >
+        {content}
       </ReactMarkdown>
     </div>
   );

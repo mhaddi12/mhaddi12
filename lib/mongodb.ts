@@ -22,6 +22,9 @@ export async function connectDB(): Promise<typeof mongoose> {
       bufferCommands: false,
       serverSelectionTimeoutMS: 5000,
       connectTimeoutMS: 5000,
+    }).catch((error) => {
+      cached.promise = null;
+      throw error;
     });
   }
   cached.conn = await cached.promise;

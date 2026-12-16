@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/data";
+import { caseStudies } from "@/lib/portfolio";
 import { education, featuredProjects, professionalSummary, professionalTitle, skillGroups, workHistory } from "@/lib/resume";
 import PrintButton from "./PrintButton";
 import "@/components/resume-portfolio.css";
@@ -50,9 +51,15 @@ export default function ResumePage() {
         <section aria-labelledby="resume-projects">
           <h2 id="resume-projects">Selected projects</h2>
           <ul className="cv-document-projects">
-            {featuredProjects.map(({ num, name, summary }) => (
-              <li key={num}><strong>{name}</strong> · {summary}</li>
-            ))}
+            {featuredProjects.map(({ num, name, summary }) => {
+              const project = caseStudies.find((entry) => entry.num === num);
+              return (
+                <li key={num}>
+                  <strong>{project ? <Link href={`/projects/${project.slug}`}>{name}</Link> : name}</strong>
+                  {" · "}{summary}
+                </li>
+              );
+            })}
           </ul>
         </section>
 
