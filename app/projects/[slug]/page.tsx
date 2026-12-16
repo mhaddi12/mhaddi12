@@ -26,6 +26,9 @@ export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
   const project = caseStudies.find((entry) => entry.slug === slug);
   if (!project) notFound();
+  const relatedProjects = caseStudies
+    .filter((entry) => entry.slug !== slug && entry.tags.some((tag) => project.tags.includes(tag)))
+    .slice(0, 3);
 
   return (
     <PortfolioFrame current="/projects">
@@ -47,6 +50,18 @@ export default async function CaseStudyPage({ params }: Props) {
           <section><h2>Approach</h2><p>{project.solution}</p></section>
           <section><h2>Outcome</h2><p>{project.impact}</p></section>
         </div>
+        {relatedProjects.length > 0 && (
+          <nav className="pf-section" aria-labelledby="related-projects">
+            <h2 id="related-projects">Related projects</h2>
+            <ul>
+              {relatedProjects.map((entry) => (
+                <li key={entry.slug}>
+                  <Link className="pf-index-link" href={`/projects/${entry.slug}`}>{entry.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </article>
     </PortfolioFrame>
   );

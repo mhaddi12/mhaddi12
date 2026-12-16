@@ -7,64 +7,65 @@ import { Post } from '@/models/Post';
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = siteConfig.url;
+  const baseUrl = new URL(siteConfig.url);
   const siteUpdated = new Date(siteConfig.updated);
   const privacyUpdated = new Date(siteConfig.privacyUpdated);
 
-  let posts: { slug: string; publishedAt?: Date }[] = [];
+  const postDates = new Map<string, Date | undefined>();
   try {
-    const timeout = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error('DB timeout')), 8000),
-    );
-    await Promise.race([connectDB(), timeout]);
-    posts = await Post.find({ published: true })
-      .select('slug publishedAt')
+    await connectDB();
+    const posts = await Post.find({ published: true })
+      .select('slug publishedAt -_id')
       .sort({ publishedAt: -1 })
+      .maxTimeMS(2000)
       .lean();
-  } catch {
-    posts = [];
+    for (const { slug, publishedAt } of posts) {
+      if (!slug || slug === '.' || slug === '..' || postDates.has(slug)) continue;
+      const date = publishedAt && new Date(publishedAt);
+      postDates.set(slug, date && Number.isFinite(date.getTime()) ? date : undefined);
+    }
+  } catch (error) {
+    console.warn('Could not load published posts for the sitemap:', error instanceof Error ? error.name : 'Unknown error');
   }
 
-  const latestPost = posts.reduce<Date | null>((latest, post) => {
-    if (!post.publishedAt) return latest;
-    const published = new Date(post.publishedAt);
-    return !latest || published > latest ? published : latest;
+  const latestPost = [...postDates.values()].reduce<Date | null>((latest, date) => {
+    return date && (!latest || date > latest) ? date : latest;
   }, null);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: baseUrl.href,
       lastModified: siteUpdated,
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
-      url: `${baseUrl}/resume`,
+      url: new URL('/resume', baseUrl).href,
       lastModified: siteUpdated,
     },
     {
-      url: `${baseUrl}/blog`,
+      url: new URL('/blog', baseUrl).href,
       lastModified: latestPost ?? siteUpdated,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/privacy-policy`,
+      url: new URL('/privacy-policy', baseUrl).href,
       lastModified: privacyUpdated,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
   ];
 
-  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: post.publishedAt ? new Date(post.publishedAt) : siteUpdated,
+  const postRoutes: MetadataRoute.Sitemap = [...postDates].map(([slug, publishedAt]) => ({
+    url: new URL(`/blog/${encodeURIComponent(slug)}`, baseUrl).href,
+    lastModified: publishedAt,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
   const portfolioRoutes = ['/employment', '/projects', '/about', ...caseStudies.map(({ slug }) => `/projects/${slug}`)]
-    .map((path) => ({ url: `${baseUrl}${path}`, lastModified: siteUpdated }));
+    .map((path) => ({ url: new URL(path, baseUrl).href, lastModified: siteUpdated }));
 
   return [...staticRoutes, ...portfolioRoutes, ...postRoutes];
 }
