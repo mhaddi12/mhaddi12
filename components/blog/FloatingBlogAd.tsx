@@ -43,7 +43,7 @@ export default function FloatingBlogAd() {
     setDismissed(true);
   }
 
-  if (dismissed) return null;
+  if (dismissed || !consentAccepted || !mounted) return null;
 
   return (
     <div className={`floating-ad${visible ? ' floating-ad--visible' : ''}`} aria-label="Advertisement">

@@ -13,8 +13,8 @@ export function OgCard() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#0A0A0C',
-          color: '#F5F5F7',
+          background: '#FCFCFF',
+          color: '#20243B',
           padding: '72px',
           fontFamily: 'sans-serif',
         }}
@@ -28,7 +28,7 @@ export function OgCard() {
               width: 56,
               height: 56,
               borderRadius: 14,
-              background: '#4F46E5',
+              background: '#5146CE',
               color: '#ffffff',
               fontSize: 22,
               fontWeight: 700,
@@ -36,7 +36,7 @@ export function OgCard() {
           >
             MH
           </div>
-          <div style={{ display: 'flex', fontSize: 28, color: '#9A9AA2' }}>haddidev.xyz</div>
+          <div style={{ display: 'flex', fontSize: 28, color: '#62677C' }}>haddidev.xyz</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div
@@ -55,7 +55,7 @@ export function OgCard() {
               display: 'flex',
               marginTop: 24,
               fontSize: 28,
-              color: '#9A9AA2',
+              color: '#62677C',
             }}
           >
             Backend systems, Shopify integrations, and applied AI.
@@ -77,7 +77,7 @@ export function IconMark(size: number) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#4F46E5',
+          background: '#5146CE',
           color: '#ffffff',
           fontSize: Math.round(size * 0.4),
           fontWeight: 700,

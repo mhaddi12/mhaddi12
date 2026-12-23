@@ -1,26 +1,29 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Root } from 'hast';
 import ReactMarkdown, { type ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
-import 'highlight.js/styles/github-dark.css';
+import 'highlight.js/styles/github.css';
+import { headingId } from '@/lib/headings';
 import InlineBlogAd from '@/components/blog/InlineBlogAd';
 
 function CopyButton({ codeRef }: { codeRef: React.RefObject<HTMLPreElement | null> }) {
-  const [copied, setCopied] = useState(false);
+  const [label, setLabel] = useState('Copy');
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
-  function copy() {
+  async function copy() {
     const text = codeRef.current?.querySelector('code')?.innerText ?? '';
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+    if (timer.current) clearTimeout(timer.current);
+    try { await navigator.clipboard.writeText(text); setLabel('Copied!'); }
+    catch { setLabel('Select code to copy'); }
+    timer.current = setTimeout(() => setLabel('Copy'), 3000);
   }
 
   return (
     <button className="code-copy-btn" onClick={copy} aria-label="Copy code">
-      {copied ? 'Copied!' : 'Copy'}
+      <span role="status">{label}</span>
     </button>
   );
 }
@@ -63,6 +66,10 @@ export default function BlogContent({ content }: { content: string }) {
         rehypePlugins={[rehypeHighlight, rehypeInlineBlogAd]}
         components={{
           pre: CodeBlock,
+          h2: ({node, children, ...props}) => {
+            const text = node?.children.map(child => 'value' in child ? child.value : child.type === 'element' ? child.children.map(c => 'value' in c ? c.value : '').join('') : '').join('') ?? '';
+            return <h2 id={headingId(text)} {...props}>{children}</h2>;
+          },
           div: ({ node, ...props }) =>
             node?.properties.dataBlogInlineAd ? <InlineBlogAd index={0} /> : <div {...props} />,
         }}

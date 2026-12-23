@@ -3,12 +3,15 @@ import { siteConfig } from '@/lib/data';
 import { caseStudies } from '@/lib/portfolio';
 import { connectDB } from '@/lib/mongodb';
 import { Post } from '@/models/Post';
+import { editorialDate, featuredWriting } from '@/lib/article-edits';
+import { isProductionIndexable } from '@/lib/seo';
 
 export const revalidate = 3600;
 
 const singletonExamplesFixed = new Date('2026-12-16');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (!isProductionIndexable()) return [];
   const baseUrl = new URL(siteConfig.url);
   const siteUpdated = new Date(siteConfig.updated);
   const privacyUpdated = new Date(siteConfig.privacyUpdated);
@@ -17,13 +20,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     await connectDB();
     const posts = await Post.find({ published: true })
-      .select('slug publishedAt -_id')
+      .select('slug publishedAt updatedAt -_id')
       .sort({ publishedAt: -1 })
       .maxTimeMS(2000)
       .lean();
-    for (const { slug, publishedAt } of posts) {
+    for (const { slug, publishedAt, updatedAt } of posts) {
       if (!slug || slug === '.' || slug === '..' || postDates.has(slug)) continue;
-      const date = publishedAt && new Date(publishedAt);
+      const contentDate = updatedAt ?? publishedAt;
+      const date = contentDate && new Date(contentDate);
       postDates.set(slug, date && Number.isFinite(date.getTime()) ? date : undefined);
     }
   } catch (error) {
@@ -60,7 +64,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const postRoutes: MetadataRoute.Sitemap = [...postDates].map(([slug, publishedAt]) => {
-    const lastModified = slug === 'singleton-explained-in-simple-words'
+    const lastModified = featuredWriting.some(article => article.slug === slug) && (!publishedAt || publishedAt < new Date(editorialDate))
+      ? new Date(editorialDate)
+      : slug === 'singleton-explained-in-simple-words'
       && (!publishedAt || publishedAt < singletonExamplesFixed)
       ? singletonExamplesFixed
       : publishedAt;

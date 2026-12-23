@@ -8,6 +8,7 @@ export interface IPost extends Document {
   tags: string[];
   coverImage?: string;
   publishedAt: Date;
+  updatedAt?: Date;
   views: number;
   published: boolean;
 }
