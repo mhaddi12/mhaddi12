@@ -21,7 +21,7 @@ export default function InlineBlogAd({ index }: { index: number }) {
   if (!consentAccepted) return null;
 
   return (
-    <div className="blog-ad-slot">
+    <div className="blog-ad-slot" role="region" aria-label="Advertisement" tabIndex={0}>
       <span className="eyebrow" style={{ fontSize: '0.65rem', marginBottom: '10px' }}>Sponsored</span>
       <ins
         className="adsbygoogle"

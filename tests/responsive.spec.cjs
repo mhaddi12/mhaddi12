@@ -41,6 +41,24 @@ for (const [name, width, height] of [
       await expect(page.locator("a[href='mailto:se.haddi1@gmail.com']").first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       expect(await page.locator("script[src*='adsbygoogle']").count()).toBe(0);
+      // Preserve the page width if a creative retains its desktop dimensions.
+      await page.locator(".about-intro").evaluate(element => {
+        const layout = document.createElement("div");
+        layout.className = "article-layout";
+        const article = document.createElement("article");
+        article.className = "prose";
+        const slot = document.createElement("div");
+        slot.className = "blog-ad-slot";
+        const creative = document.createElement("iframe");
+        creative.width = "730";
+        creative.height = "90";
+        creative.title = "Advertisement size fixture";
+        slot.append(creative);
+        article.append(slot);
+        layout.append(article);
+        element.after(layout);
+      });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     });
 
     test("résumé remains readable and printable", async ({ page }) => {
