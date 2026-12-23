@@ -35,7 +35,7 @@ for (const [name, width, height] of [
       await navigate(page, "Experience");
       await expect(page.locator(".full-experience .experience-item")).toHaveCount(6);
       await expect(page.getByRole("heading", { name: "DD Teck Ltd", exact: true })).toBeVisible();
-      await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Experience", exact: true })).toHaveAttribute("aria-current", "page");
+      await expect(page.getByRole("navigation", { name: "Main navigation", includeHidden: true }).getByRole("link", { name: "Experience", exact: true, includeHidden: true })).toHaveAttribute("aria-current", "page");
       await navigate(page, "About");
       await expect(page.getByRole("heading", { name: "What I work with" })).toBeVisible();
       await expect(page.locator("a[href='mailto:se.haddi1@gmail.com']").first()).toBeVisible();

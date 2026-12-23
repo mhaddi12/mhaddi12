@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: new URL('/blog', baseUrl).href,
-      lastModified: latestPost ?? siteUpdated,
+      lastModified: latestPost && latestPost > siteUpdated ? latestPost : siteUpdated,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
