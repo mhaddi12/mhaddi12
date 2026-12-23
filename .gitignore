@@ -15,3 +15,8 @@ out/
 .env.local
 .env.production.local
 npm-debug.log*
+
+# Generated verification output
+*.tsbuildinfo
+test-results/
+playwright-report/

@@ -1,18 +1,19 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+
 import { connectDB } from '@/lib/mongodb';
 import { Post } from '@/models/Post';
-import PostCard from '@/components/blog/PostCard';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+
+import { Frame, Contact, PageIntro, ArticleList } from '@/components/redesign/PortfolioUI';
+import { editedArticle } from '@/lib/article-edits';
+
 import { siteConfig } from '@/lib/data';
 import { jsonLdScript, personId, websiteId } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-const blogTitle = 'Flutter and Mobile App Development Blog';
+const blogTitle = 'Engineering Notes';
 const blogDescription =
-  'Flutter tutorials, mobile architecture, and Node.js lessons from apps shipped in production, by Muhammad Haddi in Lahore.';
+  'Practical notes on software engineering, Flutter architecture, design patterns, and large language models by Muhammad Haddi.';
 
 export const metadata: Metadata = {
   title: blogTitle,
@@ -54,58 +55,21 @@ export default async function BlogPage() {
 
   await connectDB();
   const posts = await Post.find({ published: true })
-    .select('title slug excerpt tags publishedAt views')
+    .select('title slug excerpt tags publishedAt views updatedAt')
     .sort({ publishedAt: -1 })
     .lean();
 
   return (
-    <>
-      <Header />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
-      />
-      <main style={{ paddingTop: '100px', minHeight: '80vh' }}>
-        <div className="wrap">
-          <nav className="blog-back" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            {' / '}
-            <span>Blog</span>
-          </nav>
-          <div className="sec-head" style={{ marginBottom: '50px' }}>
-            <span className="eyebrow">Articles</span>
-            <h1 style={{ fontSize: 'clamp(1.9rem, 4vw, 2.7rem)', fontWeight: 700, marginTop: '16px' }}>
-              Flutter and mobile app development
-            </h1>
-            <p style={{ color: 'var(--muted)', marginTop: '14px', fontSize: '1.05rem' }}>
-              Flutter development, mobile architecture, and lessons from shipping production apps.
-            </p>
-          </div>
-
-          {posts.length === 0 ? (
-            <div className="blog-empty">
-              <p>No posts yet. Check back soon.</p>
-            </div>
-          ) : (
-            <div className="blog-grid">
-              {posts.map((post) => (
-                <PostCard
-                  key={String(post._id)}
-                  post={{
-                    title: post.title,
-                    slug: post.slug,
-                    excerpt: post.excerpt,
-                    tags: post.tags,
-                    publishedAt: post.publishedAt.toISOString(),
-                    views: post.views,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </div>
+    <Frame current="/blog">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: jsonLdScript(jsonLd)}} />
+      <main id="main" tabIndex={-1} className="container section page-section">
+        <PageIntro title="Notes from the work." description="Practical ideas about building software, and things I’m learning along the way." />
+        {posts.length === 0 ? <p>No articles yet. Check back soon.</p> : <ArticleList level={2} posts={posts.map(post => {
+          const article = editedArticle(post);
+          return {slug: article.slug, title: article.title, excerpt: article.excerpt, tags: article.tags, publishedAt: article.publishedAt.toISOString(), views: article.views};
+        })} />}
       </main>
-      <Footer />
-    </>
+      <Contact />
+    </Frame>
   );
 }

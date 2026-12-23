@@ -4,8 +4,8 @@ export const siteConfig = {
   description:
     'Muhammad Haddi is a software engineer focused on backend development, Shopify integrations and applied AI. See his work on the DD Teck Sellers wholesale portal.',
   url: 'https://haddidev.xyz',
-  updated: '2026-12-15',
-  privacyUpdated: '2026-06-26',
+  updated: '2026-12-23',
+  privacyUpdated: '2026-12-23',
   image: '/profile.png',
   imageAlt: 'Portrait of Muhammad Haddi, Software Engineer',
   email: 'se.haddi1@gmail.com',

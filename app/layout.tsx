@@ -13,7 +13,7 @@ const jetbrainsMono = localFont({ src: './fonts/jetbrains-mono-latin.woff2', wei
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0A0A0C',
+  themeColor: '#5146CE',
 };
 
 const indexable = isProductionIndexable();
