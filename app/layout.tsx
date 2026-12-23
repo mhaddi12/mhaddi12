@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import './colorful.css';
 import { siteConfig } from '@/lib/data';
 import { isProductionIndexable, jsonLdScript, personId, websiteId } from '@/lib/seo';
 import CookieConsent from '@/components/CookieConsent';
@@ -13,7 +14,7 @@ const jetbrainsMono = localFont({ src: './fonts/jetbrains-mono-latin.woff2', wei
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#5146CE',
+  themeColor: '#2152EF',
 };
 
 const indexable = isProductionIndexable();

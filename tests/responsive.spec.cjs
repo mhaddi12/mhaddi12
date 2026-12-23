@@ -16,7 +16,7 @@ for (const [name, width, height] of [
     test("work, filtering, case studies, and employment remain usable", async ({ page }) => {
       await page.goto("/");
       await page.getByRole("button", { name: "Decline", exact: true }).click();
-      await expect(page.getByRole("heading", { name: "Thoughtful engineering. Useful software.", level: 1 })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Muhammad Haddi.", level: 1 })).toBeVisible();
       await expect(page.getByRole("img", { name: /Portrait of Muhammad Haddi/ })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       await navigate(page, "Work");
