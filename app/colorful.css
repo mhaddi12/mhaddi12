@@ -155,6 +155,9 @@
 .site-footer .footer-links a:hover { color: #ffde59; }
 .site-footer .footer-bottom { border-color: #ffffff38; font-size: 10px; }
 .site-footer .footer-bottom .text-button { color: #e0e8ff; font-size: 10px; }
+.site-footer :is(a, button):focus-visible,
+.expertise-panel a:focus-visible { outline-color: #ffde59; }
+.selected-grid .project-card.featured .project-art:focus-visible { outline-color: #ffde59; outline-offset: -6px; }
 .portrait-card { background: #ffde59; border-radius: 24px; }
 .education-panel { background: #eff5ff; border-radius: 20px; }
 .education-panel .panel-icon { color: #2152ef; }
