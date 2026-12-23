@@ -28,11 +28,11 @@ export function Frame({ current = "", children }: { current?: string; children: 
 }
 
 export function Contact() {
-  return <section className="contact-section container" id="contact" aria-labelledby="contact-title"><div><span className="section-note">Have a project in mind?</span><h2 id="contact-title">Let’s build something<br />that works beautifully.</h2><p>For project enquiries or engineering opportunities,<br className="desktop-only" /> tell me what you’re working on.</p></div><div className="contact-actions"><a className="email-link" href={`mailto:${data.email}`}>{data.email} <Icon name="external" size={28} /></a><CopyEmail email={data.email} /></div></section>;
+  return <section className="contact-section container" id="contact" aria-labelledby="contact-title"><div><span className="section-note">A conversation is a good place to start.</span><h2 id="contact-title">Your next idea.<br />Let’s make it happen.</h2><p>For project enquiries or engineering opportunities,<br className="desktop-only" /> tell me what you’re working on.</p></div><div className="contact-actions"><a className="email-link" href={`mailto:${data.email}`}>{data.email} <Icon name="external" size={28} /></a><CopyEmail email={data.email} /></div></section>;
 }
 
-export function Portrait({ small = false }: { small?: boolean }) {
-  return <Image src={siteConfig.image} width={small ? 48 : 360} height={small ? 48 : 360} sizes={small ? "48px" : "(max-width: 620px) 256px, 320px"} alt={siteConfig.imageAlt} />;
+export function Portrait({ small = false, hero = false }: { small?: boolean; hero?: boolean }) {
+  return <Image src={siteConfig.image} width={small ? 48 : hero ? 520 : 360} height={small ? 48 : hero ? 520 : 360} priority={hero} sizes={small ? "48px" : hero ? "(max-width: 620px) 78vw, (max-width: 900px) 340px, 420px" : "(max-width: 620px) 256px, 320px"} alt={siteConfig.imageAlt} />;
 }
 
 export function Tags({ items }: { items: string[] }) {
@@ -43,13 +43,13 @@ export function ProjectCard({ project, featured = false, level = 3 }: { project:
   const Heading = level === 2 ? "h2" : "h3";
   return <article className={`project-card${featured ? " featured" : ""}`} data-category={project.filter}>
     <Link className="project-art" href={`/projects/${project.slug}`} aria-label={`View ${project.name} case study`}><ProjectArtwork kind={project.visual} /></Link>
-    <div className="project-info"><span className="project-category">{project.category}</span><Heading><Link href={`/projects/${project.slug}`}>{project.name} <Icon name="external" size={22} /></Link></Heading><p>{project.summary}</p><Tags items={project.tech.slice(0, 4)} /></div>
+    <div className="project-info"><span className="project-category">{project.category}</span><Heading><Link href={`/projects/${project.slug}`}>{project.name} <Icon name="external" size={22} /></Link></Heading><p>{project.summary}</p>{featured && <ul className="project-points">{project.features.slice(0, 2).map(feature => <li key={feature}><Icon name="check" size={16} />{feature}</li>)}</ul>}<Tags items={project.tech.slice(0, 4)} /></div>
   </article>;
 }
 
 export function ExperienceItem({ role, compact = false, level = 3 }: { role: Employment; compact?: boolean; level?: 2 | 3 }) {
   const Heading = level === 2 ? "h2" : "h3";
-  return <article className="experience-item" id={role.id}><div className={`company-monogram${"current" in role && role.current ? " current" : ""}`} aria-hidden="true">{role.company.slice(0, 1)}</div><div className="experience-info"><div className="experience-heading"><Heading>{role.company}</Heading>{"current" in role && role.current && <span className="current-badge">Current role</span>}</div><p className="role">{role.role}</p><p className="employment-date">{role.dates}</p>{compact ? <p>{role.bullets[0]}</p> : <ul>{role.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}</div></article>;
+  return <article className="experience-item" id={role.id}><div className={`company-monogram${"current" in role && role.current ? " current" : ""}`} aria-hidden="true"><Image src={`/employers/${role.id === "dd-teck-ltd" ? "ddteck" : role.id === "optima-geeks" ? "optima" : role.id === "digixvally-llc" ? "digixvalley" : role.id}.webp`} width={42} height={42} sizes="42px" alt="" /></div><div className="experience-info"><div className="experience-heading"><Heading>{role.company}</Heading>{"current" in role && role.current && <span className="current-badge">Current role</span>}</div><p className="role">{role.role}</p><p className="employment-date">{role.dates}</p>{compact ? <p>{role.bullets[0]}</p> : <ul>{role.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}</div></article>;
 }
 
 export function Skills() {
