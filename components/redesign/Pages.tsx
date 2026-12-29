@@ -175,6 +175,23 @@ export function CaseStudy({ project }: { project: Project }) {
             <h1>{project.name}</h1>
             <p>{project.summary}</p>
             <Tags items={project.tech} />
+            {project.website && (
+              <p>
+                <a className="text-link" href={project.website} target="_blank" rel="noopener noreferrer">
+                  Open {project.name} <Icon name="external" size={18} />
+                </a>
+              </p>
+            )}
+            {project.listing && (
+              <a href={project.listing} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} on Ignlab Launch`}>
+                <img
+                  src="https://launch.ignlab.net/badge.php?slug=basketjot"
+                  alt="BasketJot on Ignlab Launch"
+                  width={210}
+                  height={54}
+                />
+              </a>
+            )}
           </div>
           <div className="case-visual">
             <ProjectArtwork kind={project.visual} />
