@@ -144,7 +144,9 @@
         "Import preview and price validation",
         "Wallet payments and refunds",
         "Split-shipment tracking"
-      ]
+      ],
+      "website": null,
+      "listing": null
     },
     {
       "slug": "optima-crm-mobile",
@@ -166,7 +168,9 @@
         "Task management",
         "In-app chat and push notifications",
         "Document uploads"
-      ]
+      ],
+      "website": null,
+      "listing": null
     },
     {
       "slug": "easybooks",
@@ -188,7 +192,9 @@
         "Bulk ZIP export",
         "RevenueCat subscriptions",
         "Paywalls and feature access"
-      ]
+      ],
+      "website": null,
+      "listing": null
     },
     {
       "slug": "email-campaign-platform",
@@ -210,7 +216,9 @@
         "Custom sending domains",
         "AWS SES integration",
         "Delivery event tracking"
-      ]
+      ],
+      "website": null,
+      "listing": null
     },
     {
       "slug": "streaming-platform",
@@ -232,7 +240,9 @@
         "Live streaming",
         "Reconnection handling",
         "Buffering improvements"
-      ]
+      ],
+      "website": null,
+      "listing": null
     },
     {
       "slug": "social-media-application",
@@ -254,7 +264,9 @@
         "Social feeds and follows",
         "Real-time chat",
         "Photo uploads and sharing"
-      ]
+      ],
+      "website": null,
+      "listing": null
     },
     {
       "slug": "treasure-hunts",
@@ -276,7 +288,9 @@
         "Location-based clues",
         "Route logic",
         "Google Maps integration"
-      ]
+      ],
+      "website": null,
+      "listing": null
     },
     {
       "slug": "basketjot",
