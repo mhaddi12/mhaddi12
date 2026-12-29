@@ -78,3 +78,34 @@ for (const [name, width, height] of [
     });
   });
 }
+
+test("the portrait clears the name and introduction at phone widths", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator("#work .project-card")).toHaveCount(4);
+  for (const width of [320, 390, 430, 620, 700]) {
+    await page.setViewportSize({width, height: 850});
+    const gaps = await page.locator(".hero").evaluate(hero => {
+      const name = document.createRange();
+      name.selectNodeContents(hero.querySelector("h1").firstChild);
+      const photo = hero.querySelector(".print").getBoundingClientRect();
+      return [
+        photo.top - name.getBoundingClientRect().bottom,
+        hero.querySelector(".intro").getBoundingClientRect().top - photo.bottom,
+      ];
+    });
+    expect(Math.min(...gaps), `Name and portrait clearance at ${width}px`).toBeGreaterThan(0);
+  }
+});
+
+test("mobile navigation returns keyboard focus to the menu", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Decline", exact: true }).click();
+  const menu = page.getByRole("button", { name: "Menu" });
+  await menu.click();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+});

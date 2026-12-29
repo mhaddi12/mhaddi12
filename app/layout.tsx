@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
-import './colorful.css';
+import './projects.css';
 import { siteConfig } from '@/lib/data';
 import { isProductionIndexable, jsonLdScript, personId, websiteId } from '@/lib/seo';
 import CookieConsent from '@/components/CookieConsent';
@@ -10,6 +10,9 @@ import CookieConsent from '@/components/CookieConsent';
 const plusJakartaSans = localFont({ src: './fonts/plus-jakarta-sans-latin.woff2', weight: '400 800', display: 'swap', variable: '--font-space' });
 const inter = localFont({ src: './fonts/inter-latin.woff2', weight: '400 600', display: 'swap', variable: '--font-inter' });
 const jetbrainsMono = localFont({ src: './fonts/jetbrains-mono-latin.woff2', weight: '400 500', display: 'swap', variable: '--font-mono' });
+
+const serif = localFont({ src: './fonts/instrument-serif-latin-400-italic.woff2', weight: '400', style: 'italic', display: 'swap', variable: '--serif' });
+const script = localFont({ src: './fonts/caveat-latin-500-normal.woff2', weight: '500', display: 'swap', variable: '--script' });
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -59,7 +62,7 @@ const jsonLd = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fontClasses = [plusJakartaSans.variable, inter.variable, jetbrainsMono.variable].join(' ');
+  const fontClasses = [plusJakartaSans.variable, inter.variable, jetbrainsMono.variable, serif.variable, script.variable].join(' ');
 
   return (
     <html lang="en" className={fontClasses}>
