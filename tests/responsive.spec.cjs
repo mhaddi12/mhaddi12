@@ -31,7 +31,7 @@ for (const [name, width, height] of [
       await page.getByRole("heading", { name: "DD Teck Sellers", exact: true }).getByRole("link").click();
       await expect(page).toHaveURL(/\/projects\/dd-teck-sellers$/);
       await expect(page.getByRole("heading", { name: "My contribution" })).toBeVisible();
-      await expect(page.getByText(/matches variants by SKU/)).toBeVisible();
+      await expect(page.getByText(/matches product variants by SKU/)).toBeVisible();
       await navigate(page, "Experience");
       await expect(page.locator(".full-experience .experience-item")).toHaveCount(6);
       await expect(page.getByRole("heading", { name: "DD Teck Ltd", exact: true })).toBeVisible();

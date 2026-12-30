@@ -67,8 +67,9 @@ export function Home() {
           </h1>
           <ProfilePhoto />
           <p className="intro">
-            At <Link href="/projects/dd-teck-sellers">DD Teck</Link>, I build
-            the backend that connects Shopify catalogues to orders and payments.
+            I build Node.js backends and Shopify integrations. On the{" "}
+            <Link href="/projects/dd-teck-sellers">DD Teck Sellers portal</Link>,
+            I connect product catalogue imports to seller orders and payments.
             I also work on Flutter apps and AI tools.
           </p>
           <div className="hero-actions">
