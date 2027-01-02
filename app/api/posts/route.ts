@@ -7,7 +7,11 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const posts = await listPublishedPosts();
-  return NextResponse.json(posts.map(({ updatedAt, ...post }) => post));
+  return NextResponse.json(posts.map(post => {
+    const summary = { ...post };
+    delete summary.updatedAt;
+    return summary;
+  }));
 }
 
 export async function POST(req: NextRequest) {
