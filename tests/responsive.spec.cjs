@@ -122,7 +122,7 @@ test("Git-published articles appear in the archive, article page, and API", asyn
   const slug = "sku-matching-shopify-csv-imports";
   const title = "How to Validate SKU Matches Before a Shopify CSV Import";
   await page.goto("/blog");
-  const link = page.getByRole("link", { name: title });
+  const link = page.getByRole("link", { name: title, exact: true });
   await expect(link).toHaveAttribute("href", "/blog/" + slug);
   await page.goto("/blog/" + slug);
   await expect(page.getByRole("heading", { name: title, level: 1 })).toBeVisible();
