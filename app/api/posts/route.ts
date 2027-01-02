@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { listPublishedPosts } from '@/lib/published-posts';
 import { connectDB } from '@/lib/mongodb';
 import { Post } from '@/models/Post';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  await connectDB();
-  const posts = await Post.find({ published: true })
-    .select('title slug excerpt tags coverImage publishedAt views')
-    .sort({ publishedAt: -1 })
-    .lean();
-  return NextResponse.json(posts);
+  const posts = await listPublishedPosts();
+  return NextResponse.json(posts.map(post => {
+    const summary = { ...post };
+    delete summary.updatedAt;
+    return summary;
+  }));
 }
 
 export async function POST(req: NextRequest) {

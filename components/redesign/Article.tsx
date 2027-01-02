@@ -12,7 +12,7 @@ interface Article {
   published: string;
   date: string;
   modified?: string;
-  views: number;
+  views?: number;
 }
 
 export default function Article({ post }: { post: Article }) {
@@ -49,7 +49,7 @@ export default function Article({ post }: { post: Article }) {
                     </time>
                   </>
                 )}{" "}
-                · {post.views} views
+                {post.views !== undefined && <>· {post.views} views</>}
               </small>
             </span>
           </div>

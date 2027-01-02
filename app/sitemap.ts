@@ -4,6 +4,7 @@ import data from '@/lib/redesign-data.json';
 import { connectDB } from '@/lib/mongodb';
 import { Post } from '@/models/Post';
 import { editorialDate, featuredWriting } from '@/lib/article-edits';
+import { repositoryPosts } from '@/lib/published-posts';
 import { isProductionIndexable } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -16,7 +17,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUpdated = new Date(siteConfig.updated);
   const privacyUpdated = new Date(siteConfig.privacyUpdated);
 
-  const postDates = new Map<string, Date | undefined>();
+  const postDates = new Map<string, Date | undefined>(
+    repositoryPosts.map(({ slug, publishedAt, updatedAt }) => [slug, updatedAt ?? publishedAt]),
+  );
   try {
     await connectDB();
     const posts = await Post.find({ published: true })
