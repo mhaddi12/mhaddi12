@@ -640,3 +640,65 @@
     padding: 24px;
   }
 }
+
+/* The homepage pairs a portrait masthead with a lead story and a project index. */
+.editorial-home .hero {
+  padding: clamp(1.6rem, 5vw, 4.5rem);
+  margin-top: 1rem;
+  background: #e7edff;
+  border-radius: 1.25rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  column-gap: clamp(1rem, 3vw, 3rem);
+}
+.editorial-home .hero h1 {
+  font: 800 clamp(3.15rem, 7.5vw, 7.6rem)/.95 var(--font-space), sans-serif;
+  letter-spacing: -.076em;
+  margin-block: 1.25rem;
+}
+.editorial-home .hero h1 em {font: inherit; color: #2047ce}
+.editorial-home .snapshot {width: 100%; max-width: 23rem; margin: 0}
+.editorial-home .snapshot::before,
+.editorial-home .print::before {display: none}
+.editorial-home .print {
+  background: #ffda5f;
+  box-shadow: none;
+  padding: .8rem .8rem 0;
+  border-radius: 9rem 9rem .6rem .6rem;
+  transform: none;
+}
+.editorial-home .print img {
+  border-radius: 8.5rem 8.5rem .25rem .25rem;
+  filter: none;
+  aspect-ratio: 1 / 1.04;
+}
+.editorial-home .print figcaption {
+  padding: .65rem .25rem;
+  transform: none;
+  font: 500 .8rem/1.4 var(--mono);
+}
+.editorial-home #work .project-card {border-top: 2px solid var(--ink); padding-top: 1rem}
+.editorial-home #work .section-heading {align-items: baseline}
+.editorial-home #work .section-heading h2 {font-size: clamp(2.5rem, 5.8vw, 5.5rem)}
+@media (min-width: 820px) {
+  .editorial-home #work .projects-grid {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.4rem}
+  .editorial-home #work .project-card:first-child {
+    display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+    align-items: center; gap: clamp(2rem,4vw,4rem); grid-column: 1/-1;
+    padding: clamp(1.25rem,3vw,2.5rem); background: #14213b; color: white;
+    border: 0; border-radius: .85rem;
+  }
+  .editorial-home #work .project-card:first-child h3 {font-size: clamp(2rem,3.5vw,3.5rem)}
+  .editorial-home #work .project-card:first-child .project-info {padding: 0}
+  .editorial-home #work .project-card:first-child .project-info :is(p,span,li) {color: #e1e8ff}
+  .editorial-home #work .project-card:first-child:hover a {color: #ffdc67}
+}
+@media (max-width: 700px) {
+  .editorial-home .hero {display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; padding: 1.25rem}
+  .editorial-home .hero h1 {font-size: clamp(2.7rem,10.3vw,4.45rem); margin: 0}
+  .editorial-home .hero h1 br {display: none}
+  .editorial-home .hero h1 em::before {content: " "}
+  .editorial-home .snapshot {position: static; grid-area: auto; width: min(100%, 19rem); justify-self: start}
+  .editorial-home .print img {aspect-ratio: 1.6; object-position: center 34%}
+  .editorial-home .hero-actions {margin: 0; flex-wrap: wrap}
+  .editorial-home .hero-label {flex-wrap: wrap; gap: .5rem}
+}
