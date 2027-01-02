@@ -1,0 +1,64 @@
+name: Publish a portfolio article
+on:
+  workflow_dispatch:
+    inputs:
+      article:
+        description: Article JSON with title, slug, excerpt, content, and tags
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: publish-portfolio-article
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish to the portfolio blog
+        env:
+          ARTICLE_JSON: ${{ inputs.article }}
+          BLOG_SECRET: ${{ secrets.BLOG_SECRET }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          try {
+            const { BLOG_SECRET, ARTICLE_JSON } = process.env;
+            if (!BLOG_SECRET) throw new Error('Configure BLOG_SECRET in GitHub Actions first.');
+
+            const { title, slug, excerpt, content, tags } = JSON.parse(ARTICLE_JSON);
+            if (![title, excerpt, content].every(value => typeof value === 'string' && value.trim())) {
+              throw new Error('The article must have a title, excerpt, and Markdown content.');
+            }
+            if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 120) {
+              throw new Error('The article slug must contain lowercase letters, numbers, and hyphens.');
+            }
+            if (!Array.isArray(tags) || !tags.every(tag => typeof tag === 'string' && tag.trim())) {
+              throw new Error('The tags must be an array of nonempty strings.');
+            }
+
+            const endpoint = 'https://haddidev.xyz/api/posts';
+            const read = await fetch(endpoint, { redirect: 'error', signal: AbortSignal.timeout(20000) });
+            if (!read.ok) throw new Error('Could not check existing posts (HTTP ' + read.status + ').');
+            if ((await read.json()).some(post => post.slug === slug)) {
+              throw new Error('That slug is already published. Check the live archive before retrying.');
+            }
+
+            const write = await fetch(endpoint, {
+              method: 'POST',
+              redirect: 'error',
+              signal: AbortSignal.timeout(20000),
+              headers: { 'content-type': 'application/json', 'x-blog-secret': BLOG_SECRET },
+              body: JSON.stringify({ title, slug, excerpt, content, tags, published: true }),
+            });
+            if (write.status !== 201) throw new Error('Publishing failed (HTTP ' + write.status + ').');
+
+            console.log('Published https://haddidev.xyz/blog/' + slug);
+          } catch (error) {
+            console.error(error instanceof SyntaxError ? 'Invalid article JSON.' : error.message);
+            process.exitCode = 1;
+          }
+          JS
