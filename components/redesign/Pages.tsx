@@ -23,11 +23,9 @@ function ProfilePhoto() {
     <figure className="snapshot">
       <div className="print">
         <Portrait hero />
-        <figcaption>Muhammad Haddi</figcaption>
+        <figcaption>Software engineer in Lahore</figcaption>
       </div>
-      <span className="stamp" aria-hidden="true">
-        <Icon name="code" size={40} />
-      </span>
+
     </figure>
   );
 }
@@ -41,7 +39,7 @@ export function Home() {
   ];
   return (
     <Frame>
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className="editorial-home">
         <span id="top" />
         <section className="hero container" id="about">
           <div className="hero-label">
@@ -52,23 +50,13 @@ export function Home() {
             Muhammad
             <br />
             <em>Haddi.</em>
-            <svg
-              className="flourish"
-              aria-hidden="true"
-              viewBox="0 0 180 82"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3.3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 53C42 67 93 43 83 19C74 -2 42 38 78 58C101 71 137 48 170 16M145 21L172 14L167 41" />
-            </svg>
+
           </h1>
           <ProfilePhoto />
           <p className="intro">
-            At <Link href="/projects/dd-teck-sellers">DD Teck</Link>, I build
-            the backend that connects Shopify catalogues to orders and payments.
+            I build the software behind online stores. For{" "}
+            <Link href="/projects/dd-teck-sellers">DD Teck Sellers</Link>,
+            that means connecting Shopify catalogue imports, seller orders and payments with Node.js.
             I also work on Flutter apps and AI tools.
           </p>
           <div className="hero-actions">

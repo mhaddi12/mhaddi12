@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: 'Muhammad Haddi',
-  title: 'Muhammad Haddi | Software Engineer at DD Teck Ltd',
+  title: 'Muhammad Haddi | Backend Development & Shopify Integrations',
   description:
-    'Muhammad Haddi is a software engineer focused on backend development, Shopify integrations and applied AI. See his work on the DD Teck Sellers wholesale portal.',
+    'Muhammad Haddi is a software engineer in Lahore who builds Node.js backends and Shopify integrations. See his work on catalogue imports, seller orders and payments.',
   url: 'https://haddidev.xyz',
   updated: '2026-12-23',
   privacyUpdated: '2026-12-23',

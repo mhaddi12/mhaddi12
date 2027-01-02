@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/data';
-import { caseStudies } from '@/lib/portfolio';
+import data from '@/lib/redesign-data.json';
 import { connectDB } from '@/lib/mongodb';
 import { Post } from '@/models/Post';
 import { editorialDate, featuredWriting } from '@/lib/article-edits';
@@ -78,7 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  const portfolioRoutes = ['/employment', '/projects', '/about', ...caseStudies.map(({ slug }) => `/projects/${slug}`)]
+  const portfolioRoutes = ['/employment', '/projects', '/about', ...data.projects.map(({ slug }) => `/projects/${slug}`)]
     .map((path) => ({ url: new URL(path, baseUrl).href, lastModified: siteUpdated }));
 
   return [...staticRoutes, ...portfolioRoutes, ...postRoutes];
