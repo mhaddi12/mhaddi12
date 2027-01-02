@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 
-import { connectDB } from '@/lib/mongodb';
-import { Post } from '@/models/Post';
+import { listPublishedPosts } from '@/lib/published-posts';
 
 import { Frame, Contact, PageIntro, ArticleList } from '@/components/redesign/PortfolioUI';
 import { editedArticle } from '@/lib/article-edits';
@@ -53,11 +52,7 @@ export default async function BlogPage() {
     ],
   };
 
-  await connectDB();
-  const posts = await Post.find({ published: true })
-    .select('title slug excerpt tags publishedAt views updatedAt')
-    .sort({ publishedAt: -1 })
-    .lean();
+  const posts = await listPublishedPosts();
 
   return (
     <Frame current="/blog">

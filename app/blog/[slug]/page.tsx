@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { connectDB } from '@/lib/mongodb';
-import { Post } from '@/models/Post';
+import { findPublishedPost } from '@/lib/published-posts';
 import Article from '@/components/redesign/Article';
 import { editedArticle } from '@/lib/article-edits';
 import { siteConfig } from '@/lib/data';
@@ -15,8 +14,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  await connectDB();
-  const storedPost = await Post.findOne({ slug, published: true }).lean();
+  const storedPost = await findPublishedPost(slug);
   const post = storedPost ? editedArticle(storedPost) : null;
   if (!post) return { title: 'Not found', robots: { index: false, follow: false } };
 
@@ -49,13 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  await connectDB();
-
-  const storedPost = await Post.findOneAndUpdate(
-    { slug, published: true },
-    { $inc: { views: 1 } },
-    { returnDocument: 'after', timestamps: false },
-  ).lean();
+  const storedPost = await findPublishedPost(slug, true);
 
   if (!storedPost) notFound();
   const post = editedArticle(storedPost);

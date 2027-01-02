@@ -117,3 +117,21 @@ test("mobile navigation returns keyboard focus to the menu", async ({ page }) =>
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute("aria-expanded", "false");
 });
+
+test("Git-published articles appear in the archive, article page, and API", async ({ page, request }) => {
+  const slug = "sku-matching-shopify-csv-imports";
+  const title = "How to Validate SKU Matches Before a Shopify CSV Import";
+  await page.goto("/blog");
+  const link = page.getByRole("link", { name: title });
+  await expect(link).toHaveAttribute("href", "/blog/" + slug);
+  await page.goto("/blog/" + slug);
+  await expect(page.getByRole("heading", { name: title, level: 1 })).toBeVisible();
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", "https://haddidev.xyz/blog/" + slug);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  const index = await request.get("/api/posts");
+  expect(index.ok()).toBe(true);
+  expect(await index.json()).toEqual(expect.arrayContaining([expect.objectContaining({ slug, title })]));
+  const article = await request.get("/api/posts/" + slug);
+  expect(article.ok()).toBe(true);
+  expect(await article.json()).toMatchObject({ slug, title, published: true });
+});

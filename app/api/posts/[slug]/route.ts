@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import { Post } from '@/models/Post';
+import { findRepositoryPost } from '@/lib/published-posts';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,8 +10,10 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
-  await connectDB();
+  const article = findRepositoryPost(slug);
+  if (article) return NextResponse.json({ ...article, published: true });
 
+  await connectDB();
   const post = await Post.findOneAndUpdate(
     { slug, published: true },
     { $inc: { views: 1 } },
