@@ -14,6 +14,12 @@ I’m Muhammad Haddi, a software engineer based in Pakistan and the founder of *
 - **Core technologies:** Node.js, PostgreSQL, Shopify, Next.js, Flutter
 - **Featured project:** [DD Teck Sellers](https://haddidev.xyz/projects/dd-teck-sellers)
 
+## BasketJot
+
+[BasketJot](https://basketjot.haddidev.xyz/) is a free browser-based grocery list project. It is also published on Ignlab Launch:
+
+[![BasketJot on Ignlab Launch](https://launch.ignlab.net/badge.php?slug=basketjot)](https://launch.ignlab.net/t/basketjot)
+
 ## Connect
 
 - **Website:** [haddidev.xyz](https://haddidev.xyz)
